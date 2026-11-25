@@ -2260,7 +2260,7 @@
       "desc": "Duel de personnages à deviner · élimination de cartes",
       "longDesc": "Contexte\nUn duel de personnages intégré aux salons TristeJeu, adapté du projet open source Qui est-ce ? de Cacabox. Le plateau et certains éléments graphiques proviennent du projet original ; l’interface et la gestion des parties sont adaptées à TristeJeu.\n\nDéroulement\nChaque joueur choisit secrètement le personnage que son adversaire doit trouver. À tour de rôle, ils posent des questions, éliminent des cartes et proposent un nom. Le jeu propose un mode vocal et un mode écrit assisté.\n\nCode et outils\nReact, Vite et Firebase pour le plateau, les personnages et la synchronisation du duel. Développement accompagné par Claude Opus 5.5 et Sol 6.1.",
       "featured": false,
-      "hidden": false,
+      "hidden": true,
       "link": "https://tristejeu.web.app/",
       "embed": false,
       "assets": [

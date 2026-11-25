@@ -506,3 +506,5 @@ Ce lot remplace le statut « non publié » des étapes locales ci-dessus.
   s'affiche juste après les cartes de groupes. Publié sur `main` à la demande d'Adam.
 
 - 25 novembre 2026 — Galeries DEI : piles de photos sur une rangée, centrage des blocs, espace entre les visuels à lire et carrousels côte à côte quand la place suffit (Présentation et Stratégie digitale). CSS v=87, JS v=78.
+
+- 25 novembre 2026 — « Qui suis-je ? » masqué dans TristeJeu à la demande d’Adam.
