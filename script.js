@@ -638,7 +638,15 @@
       var p = a.pos;
       var pinned = (p && isFinite(p.x) && isFinite(p.y) && isFinite(p.w))
         ? ' data-pos="' + p.x + ',' + p.y + ',' + p.w + '"' : '';
-      return ' data-asset-index="' + i + '"' + pinned + (a.hidden ? ' data-asset-hidden="1"' : '');
+      // `pile` : les images qui portent le même nom se regroupent en une pile
+      // façon post-it (voir packWall). Les contenus qu'on manipule (vidéo,
+      // carrousel, PDF…) restent seuls pour rester utilisables.
+      var pile = (a.type === 'image' && a.pile) ? ' data-pile="' + String(a.pile).replace(/"/g, '&quot;') + '"' : '';
+      var readable = (pile && a.pileReadable) ? ' data-pile-readable' : '';
+      // `z` : plan choisi à la main (devant / derrière) quand des contenus placés
+      // à la main se chevauchent
+      var z = isFinite(a.z) ? ' data-z="' + (+a.z) + '"' : '';
+      return ' data-asset-index="' + i + '"' + pinned + pile + readable + z + (a.hidden ? ' data-asset-hidden="1"' : '');
     }
     // three preset widths per asset; medium is the default
     function sizeClass(a){ return ' size-' + (a.size || 'md'); }
@@ -970,6 +978,9 @@
     gallery.classList.remove('is-packed');
     items.forEach(function(el){
       el.style.left = el.style.top = el.style.width = '';
+      el.style.zIndex = '';
+      el.classList.remove('is-piled', 'is-piled-under');
+      el.style.removeProperty('--tilt');
     });
 
     var style = getComputedStyle(gallery);
@@ -1012,7 +1023,8 @@
       // une seule colonne : le flux naturel fait deja l'affaire, et empiler
       // a la main priverait le mobile de sa mise en page fluide
       var widest = Math.max.apply(null, loose.map(function(b){ return b.el.offsetWidth; }));
-      if (width < widest * 2 + GAP_X) return;
+      // (les piles se superposent même en une seule colonne : pas de sortie)
+      if (width < widest * 2 + GAP_X && !gallery.querySelector('[data-pile]')) return;
     }
 
     // En mode toile, TOUT est a l'echelle de la composition — y compris ce qui
@@ -1027,6 +1039,80 @@
     pinned.forEach(function(p){ p.h = p.el.offsetHeight; });
     loose.forEach(function(b){ b.w = b.el.offsetWidth; b.h = b.el.offsetHeight; });
 
+    // Piles façon post-it (sans placement à la main) : les images d'une même
+    // pile sont assemblées en un bloc — chacune posée en léger chevauchement sur la précédente,
+    // légèrement tournée, la dernière au-dessus — puis le bloc se range comme
+    // une seule tuile, avec plus d'air autour qu'entre deux tuiles seules.
+    var TILTS = [-2.8, 2.2, -1.5, 2.8, -2.2, 1.5];
+    var HEIGHTS = [1, 0.84, 0.92];
+    var OFFSETS = [0.05, 0.30, 0];
+    if (!anyPinned){
+      var blocks = [], byPile = Object.create(null);
+      loose.forEach(function(b){
+        var name = b.el.getAttribute('data-pile');
+        if (!name){ blocks.push(b); return; }
+        if (!byPile[name]){ byPile[name] = { off: b.off, members: [], pile: true }; blocks.push(byPile[name]); }
+        byPile[name].members.push(b);
+      });
+      function layoutPile(blk){
+        var advance = 0, right = 0, bottom = 0;
+        var tallest = Math.max.apply(null, blk.members.map(function(m){ return m.h; }));
+        blk.members.forEach(function(m, k){
+          if (k){
+            var prev = blk.members[k - 1];
+            var smallerWidth = Math.min(prev.w, m.w);
+            advance += prev.w + (blk.readable ? smallerWidth * 0.09 : -Math.min(44, smallerWidth * 0.15));
+          }
+          m.rx = advance;
+          m.ry = tallest * OFFSETS[k % OFFSETS.length];
+          right = Math.max(right, m.rx + m.w);
+          bottom = Math.max(bottom, m.ry + m.h);
+        });
+        blk.w = right; blk.h = bottom;
+      }
+      blocks.forEach(function(blk){
+        if (!blk.pile) return;
+        if (blk.members.length === 1){
+          // une pile d'une seule image redevient une tuile normale
+          var only = blk.members[0];
+          blk.el = only.el; blk.w = only.w; blk.h = only.h; blk.pile = false;
+          return;
+        }
+        blk.readable = blk.members.some(function(m){ return m.el.hasAttribute('data-pile-readable'); });
+        var photoHeights = blk.members.map(function(m){
+          var img = m.el.querySelector('img');
+          m.ratio = img && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 0;
+          return m.ratio ? m.w / m.ratio : 0;
+        }).filter(Boolean).sort(function(a, b){ return a - b; });
+        var typicalHeight = photoHeights[Math.floor(photoHeights.length / 2)];
+        blk.members.forEach(function(m, k){
+          m.el.classList.add('is-piled');
+          if (k < blk.members.length - 1) m.el.classList.add('is-piled-under');
+          m.el.style.zIndex = String(2 + k);
+          var tilt = TILTS[k % TILTS.length];
+          m.el.style.setProperty('--tilt', (blk.readable ? tilt / 3 : tilt) + 'deg');
+          if (m.ratio && typicalHeight){
+            m.w = typicalHeight * HEIGHTS[k % HEIGHTS.length] * m.ratio;
+            m.el.style.width = m.w + 'px';
+          }
+          m.h = m.el.offsetHeight;
+        });
+        layoutPile(blk);
+        var room = Math.max(1, width - 36);
+        // Réduire les images ensemble pour garder une seule rangée.
+        if (blk.w > room){
+          var factor = room / blk.w;
+          blk.members.forEach(function(m){
+            m.w *= factor;
+            m.el.style.width = m.w + 'px';
+            m.h = m.el.offsetHeight;
+          });
+          layoutPile(blk);
+        }
+      });
+      loose = blocks;
+    }
+
     var rects = pinned.map(function(p){ return { x: p.x, y: p.y, w: p.w, h: p.h }; });
     function collides(x, y, w, h){
       for (var i = 0; i < rects.length; i++){
@@ -1038,7 +1124,36 @@
     }
 
     var placed = pinned.map(function(p){ return { el: p.el, left: p.x, top: p.y }; });
-    loose.forEach(function(b){
+    var hasPiles = loose.some(function(b){ return b.pile; });
+    var rowGap = 38;
+    var rowBottom = 0;
+    var pairedIndex = -1;
+    loose.forEach(function(b, index){
+      if (hasPiles){
+        if (index === pairedIndex) return;
+        var rowTop = rowBottom + (rowBottom ? rowGap : 18);
+        var next = loose[index + 1];
+        if (!b.pile && next && !next.pile && b.el.matches('.detail-carousel') &&
+            next.el.matches('.detail-carousel') && b.w + next.w + GAP_X <= width){
+          // Les carrousels consécutifs partagent une rangée centrée s'ils tiennent à leur taille normale.
+          var pairLeft = (gallery.clientWidth - b.w - next.w - GAP_X) / 2;
+          placed.push({ el: b.el, left: pairLeft, top: rowTop });
+          placed.push({ el: next.el, left: pairLeft + b.w + GAP_X, top: rowTop + 12 });
+          rowBottom = rowTop + Math.max(b.h, next.h + 12);
+          pairedIndex = index + 1;
+          return;
+        }
+        var left = (gallery.clientWidth - b.w) / 2;
+        if (b.pile){
+          b.members.forEach(function(m){
+            placed.push({ el: m.el, left: left + m.rx, top: rowTop + m.ry });
+          });
+        } else {
+          placed.push({ el: b.el, left: left, top: rowTop });
+        }
+        rowBottom = rowTop + b.h;
+        return;
+      }
       // hauteurs candidates : le haut, et le bas de chaque element deja pose —
       // une place libre commence toujours juste sous quelque chose
       var ys = [0];
@@ -1065,13 +1180,15 @@
     // Un mur libre reste calé à gauche : recentrer déplacerait une composition
     // dès qu'on ajoute un contenu ailleurs. Le mur automatique, lui, se centre
     // comme avant.
-    var shift = anyPinned ? 0 : Math.max(0, (width - usedRight) / 2);
+    var shift = anyPinned || hasPiles ? 0 : Math.max(0, (width - usedRight) / 2);
     gallery.classList.add('is-packed');
     placed.forEach(function(p){
       p.el.style.left = (p.left + shift) + 'px';
       p.el.style.top = p.top + 'px';
+      var z = p.el.getAttribute('data-z');
+      if (z !== null && z !== '') p.el.style.zIndex = String(10 + (+z));
     });
-    gallery.style.height = usedBottom + 'px';
+    gallery.style.height = (hasPiles ? rowBottom : usedBottom) + 'px';
   }
 
   function initWall(scope){

@@ -622,6 +622,14 @@ section.projects-section{
 /* only photos straighten on hover; videos must stay put under the cursor */
 .detail-gallery .photo:hover{ transform: rotate(0deg) scale(1.02); z-index: 3; }
 .detail-gallery .photo{ cursor: zoom-in; }
+/* Piles façon post-it : images liées qui se chevauchent, chacune un peu
+   tournée ; au survol, l'image passe devant et se redresse. Seule la légende
+   de l'image du dessus s'affiche, les autres seraient cachées dessous. */
+.detail-gallery .photo.is-piled{ transform: rotate(var(--tilt, 0deg)); transition: transform .25s ease, box-shadow .25s ease; }
+.detail-gallery .photo.is-piled::before{ width:min(135px, 54%); height:auto; aspect-ratio:4 / 1; margin:0; top:0; translate:-50% -50%; }
+.detail-gallery .photo.is-piled img{ box-shadow: 0 22px 40px -16px rgba(0,0,6,0.85), 0 3px 8px rgba(0,0,6,0.45); }
+.detail-gallery .photo.is-piled:hover{ transform: rotate(0deg) scale(1.04); z-index: 30 !important; }
+.detail-gallery .photo.is-piled-under .asset-caption{ display:none; }
 
 /* ---------- Lightbox (full-screen image viewer) ---------- */
 .lightbox{

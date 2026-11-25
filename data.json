@@ -755,46 +755,44 @@
         {
           "type": "image",
           "url": "images/projet-360-dei-belgique-1787780827832-0.webp",
-          "hidden": false
+          "hidden": false,
+          "size": "lg",
+          "pile": "stand"
         },
         {
           "type": "image",
           "url": "images/projet-360-dei-belgique-1787830564823-0.webp",
           "hidden": false,
-          "size": "lg"
+          "size": "md",
+          "pile": "stand"
         },
         {
           "type": "image",
           "url": "images/projet-360-dei-belgique-myportfolio-3.webp",
-          "hidden": false
+          "hidden": false,
+          "size": "sm",
+          "pile": "stand"
         },
         {
           "type": "image",
           "url": "images/projet-360-dei-belgique-myportfolio-5.webp",
           "hidden": false,
-          "size": "lg"
-        },
-        {
-          "type": "image",
-          "url": "images/projet-360-dei-belgique-1787780479365-0.webp",
-          "hidden": false,
-          "size": "lg",
-          "pos": {
-            "x": 102,
-            "y": 489,
-            "w": 460
-          }
+          "size": "md",
+          "pile": "affichage"
         },
         {
           "type": "image",
           "url": "images/projet-360-dei-belgique-myportfolio-6.webp",
           "hidden": false,
-          "size": "lg",
-          "pos": {
-            "x": 755,
-            "y": 905,
-            "w": 460
-          }
+          "size": "sm",
+          "pile": "affichage"
+        },
+        {
+          "type": "image",
+          "url": "images/projet-360-dei-belgique-1787780479365-0.webp",
+          "hidden": false,
+          "size": "md",
+          "pile": "affichage"
         },
         {
           "type": "image",
@@ -812,7 +810,7 @@
           ],
           "caption": "Visuels des doudous",
           "hidden": false,
-          "size": "lg"
+          "size": "md"
         }
       ],
       "thumb": "images/thumbs/projet-360-dei-belgique-1787830564823-0.webp",
@@ -2595,25 +2593,31 @@
           "type": "image",
           "url": "images/dei-strategie-pistes-visuelles.webp",
           "hidden": false,
-          "size": "sm"
+          "size": "md"
         },
         {
           "type": "image",
           "url": "images/dei-post-sondage-guerre.webp",
           "hidden": false,
-          "size": "sm"
+          "size": "md",
+          "pile": "sondages",
+          "pileReadable": true
         },
         {
           "type": "image",
           "url": "images/dei-post-sondage-alternatives.webp",
           "hidden": false,
-          "size": "sm"
+          "size": "sm",
+          "pile": "sondages",
+          "pileReadable": true
         },
         {
           "type": "image",
           "url": "images/dei-post-sondage-vdeo.webp",
           "hidden": false,
-          "size": "sm"
+          "size": "sm",
+          "pile": "sondages",
+          "pileReadable": true
         },
         {
           "type": "image",
@@ -2625,13 +2629,17 @@
           "type": "image",
           "url": "images/dei-strategie-annonce-statistique.webp",
           "hidden": false,
-          "size": "sm"
+          "size": "md",
+          "pile": "annonces",
+          "pileReadable": true
         },
         {
           "type": "image",
           "url": "images/dei-strategie-annonce-agir.webp",
           "hidden": false,
-          "size": "sm"
+          "size": "sm",
+          "pile": "annonces",
+          "pileReadable": true
         }
       ],
       "thumb": "images/thumbs/dei-strategie-digitale.webp",

@@ -504,3 +504,5 @@ Ce lot remplace le statut « non publié » des étapes locales ci-dessus.
 - 8 novembre 2026 — Groupe Daybreak masqué (`hidden`, ses projets disparaissent avec lui).
   Manif déplacée en tête des projets perso hors groupe (ordre de `data.json`) : elle
   s'affiche juste après les cartes de groupes. Publié sur `main` à la demande d'Adam.
+
+- 25 novembre 2026 — Galeries DEI : piles de photos sur une rangée, centrage des blocs, espace entre les visuels à lire et carrousels côte à côte quand la place suffit (Présentation et Stratégie digitale). CSS v=87, JS v=78.

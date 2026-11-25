@@ -3948,6 +3948,30 @@ body.visual-mode .wrap{ max-width: 1400px; }
           a.hidden = !a.hidden;
           applyAndRefresh();
         }),
+        // Plan : quand des contenus placés à la main se chevauchent, choisir
+        // lequel passe devant (champ `z`, lu par packWall dans script.js)
+        (a.pos ? edTextButton(doc, '▲', 'Passer devant les autres', function(){
+          var max = 0; assets.forEach(function(x){ if (isFinite(x.z) && x.z > max) max = x.z; });
+          a.z = max + 1; applyAndRefresh();
+        }) : null),
+        (a.pos ? edTextButton(doc, '▼', 'Passer derrière les autres', function(){
+          var min = 0; assets.forEach(function(x){ if (isFinite(x.z) && x.z < min) min = x.z; });
+          a.z = min - 1; applyAndRefresh();
+        }) : null),
+        // Pile façon post-it : les images qui portent le même nom de pile se
+        // regroupent et se chevauchent sur le site (images seulement).
+        (a.type === 'image' ? edTextButton(doc, a.pile ? 'P·' + String(a.pile).slice(0, 6) : 'P',
+          a.pile ? 'Pile « ' + a.pile + ' » (cliquer pour changer)' : 'Regrouper avec d\'autres images (pile)', function(){
+          var names = [];
+          assets.forEach(function(x){ if (x.pile && names.indexOf(x.pile) === -1) names.push(x.pile); });
+          var v = prompt('Nom de la pile — les images avec le même nom se regroupent.\n' +
+            (names.length ? 'Piles de ce projet : ' + names.join(', ') + '\n' : '') +
+            'Laisser vide pour que l\'image reste seule.', a.pile || '');
+          if (v === null) return;
+          v = v.trim();
+          if (v) a.pile = v; else delete a.pile;
+          applyAndRefresh();
+        }) : null),
         // rendre au rangement automatique ce qu'on a place a la main
         (a.pos ? edButton(doc, 'sliders', 'Replacer automatiquement (annule le placement à la main)', false, function(){
           delete a.pos;
