@@ -508,3 +508,16 @@ Ce lot remplace le statut « non publié » des étapes locales ci-dessus.
 - 25 novembre 2026 — Galeries DEI : piles de photos sur une rangée, centrage des blocs, espace entre les visuels à lire et carrousels côte à côte quand la place suffit (Présentation et Stratégie digitale). CSS v=87, JS v=78.
 
 - 25 novembre 2026 — « Qui suis-je ? » masqué dans TristeJeu à la demande d’Adam.
+
+## Publication demandée – 29 novembre 2026
+
+- Accès unique aux projets sur l’accueil, lien vers le catalogue aligné sur la sélection.
+- Catalogue : Site web du club, groupe Chloé Ly et Manifestation à Bruxelles en tête.
+  Filtres Perso / Académique à gauche, Web / Montage / Tournage / GFX à droite.
+  Descriptions visibles, encarts compacts, libellé principal lisible et tags secondaires masqués.
+- Echo Nexus : proposition personnelle en premier, brief et rôle, puis résultat collectif.
+  Les anciennes adresses renvoient vers la fiche fusionnée.
+- Contact : icônes LinkedIn, Instagram et e-mail, crédit Nocturnz à droite.
+  Bloc stage avec le CV. Dernier segment décoratif des soft skills retiré.
+- CSS `v=105`, JS `v=93`. Le multipage DEI, le podcast et la justification
+  des descriptions longues ne font pas partie de ce lot.

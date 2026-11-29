@@ -169,17 +169,6 @@
         "pageDesc": "TristeJeu est une plateforme de jeux multijoueurs à partager entre amis. Chaque jeu possède ses propres règles, tout en utilisant les salons et les outils communs de la plateforme."
       },
       {
-        "id": "dei-identite-visuelle",
-        "parent": "projet-360-dei-belgique",
-        "kicker": "Identité visuelle",
-        "title": "Identité visuelle d’Echo Nexus",
-        "desc": "Logo et carte de visite de l’agence fictive",
-        "pageDesc": "L’identité visuelle d’Echo Nexus, agence fictive créée pour le projet 360° : son logo et sa carte de visite.",
-        "thumb": "images/dei-echonexus-logo.webp",
-        "featured": false,
-        "hidden": false
-      },
-      {
         "id": "adamxbc",
         "kicker": "Création en ligne",
         "title": "AdamXBC",
@@ -480,7 +469,8 @@
       "medium": "video",
       "tags": [
         "Vidéo",
-        "Montage"
+        "Montage",
+        "Tournage"
       ],
       "desc": "Tournage · +25 000 vues sur X, Instagram et TikTok",
       "longDesc": "Images tournées à Bruxelles pendant la manifestation du 9 octobre 2026.\nPrès de 26 000 vues cumulées sur X, Instagram et TikTok.\nX : 6 909 vues (5 411 uniques), 15 639 impressions, 1 784 engagements.\nInstagram (reel) : 10 560 vues, 734 j'aime, 80 republications, 58 enregistrements.\nTikTok : 8 408 vues, 768 j'aime, 98 partages, 83 enregistrements.",
@@ -914,52 +904,6 @@
       "thumb": "images/dei-site-zoning-1.webp",
       "subProjects": [],
       "group": "projet-360-dei-belgique"
-    },
-    {
-      "id": "carte-visite-echo-nexus",
-      "title": "Carte de visite : Echo Nexus",
-      "year": 2025,
-      "ctx": "academique",
-      "medium": "graphisme",
-      "tags": [
-        "Graphisme"
-      ],
-      "desc": "Identité graphique · support de contact",
-      "featured": false,
-      "thumb": "images/thumbs/carte-de-visite-echo-nexus-miniature-1787840494032-0.webp",
-      "assets": [
-        {
-          "type": "image",
-          "url": "images/carte-de-visite-echo-nexus-1787864765477-0.webp",
-          "hidden": false,
-          "size": "lg",
-          "pos": {
-            "x": 249,
-            "y": 0,
-            "w": 764
-          }
-        },
-        {
-          "type": "image",
-          "url": "images/carte-visite-echo-nexus-myportfolio-0.webp",
-          "hidden": true
-        },
-        {
-          "type": "image",
-          "url": "images/carte-de-visite-echo-nexus-1791180216005-0.webp",
-          "hidden": false
-        },
-        {
-          "type": "image",
-          "url": "images/dei-carte-echonexus-recto.webp",
-          "caption": "Carte de visite — recto",
-          "hidden": false,
-          "size": "lg"
-        }
-      ],
-      "subProjects": [],
-      "longDesc": "Un support de contact conçu pour l’identité graphique de l’agence fictive Echo Nexus.",
-      "group": "dei-identite-visuelle"
     },
     {
       "id": "episode-podcast",
@@ -2648,7 +2592,7 @@
     },
     {
       "id": "dei-identite-echonexus",
-      "title": "Logo d’Echo Nexus",
+      "title": "Identité visuelle d’Echo Nexus",
       "year": 2025,
       "current": false,
       "ctx": "academique",
@@ -2656,8 +2600,7 @@
       "tags": [
         "Graphisme"
       ],
-      "desc": "Présentation du logo de l’agence fictive",
-      "longDesc": "Présentation du logo de l’agence fictive Echo Nexus et de ses déclinaisons en noir et blanc et en couleur, dans le cadre du projet académique de campagne 360°.",
+      "desc": "Ma piste graphique · logo et recto de carte de visite",
       "featured": false,
       "hidden": false,
       "link": "",
@@ -2665,14 +2608,40 @@
       "assets": [
         {
           "type": "image",
+          "url": "images/dei-carte-echonexus-recto.webp",
+          "hidden": false,
+          "size": "lg",
+          "caption": "Ma proposition : recto de la carte de visite",
+          "center": true
+        },
+        {
+          "type": "text",
+          "text": "Pour une campagne fictive pour DEI-Belgique à l’ISFSC, notre groupe a imaginé l’agence Echo Nexus. J’ai proposé un logo à la composition plus carrée et l’ai décliné sur le recto d’une carte de visite.",
+          "hidden": false,
+          "size": "lg",
+          "align": "left",
+          "center": true
+        },
+        {
+          "type": "image",
           "url": "images/dei-echonexus-logo.webp",
           "hidden": false,
-          "size": "lg"
+          "size": "md",
+          "caption": "Piste du groupe : déclinaisons en noir et en bleu",
+          "pile": "groupe"
+        },
+        {
+          "type": "image",
+          "url": "images/carte-de-visite-echo-nexus-1791180216005-0.webp",
+          "hidden": false,
+          "size": "sm",
+          "caption": "Résultat collectif : cartes de visite imprimées",
+          "pile": "groupe"
         }
       ],
-      "thumb": "images/dei-echonexus-logo.webp",
+      "thumb": "images/dei-carte-echonexus-recto.webp",
       "subProjects": [],
-      "group": "dei-identite-visuelle"
+      "group": "projet-360-dei-belgique"
     },
     {
       "id": "adamxbc-linktree",

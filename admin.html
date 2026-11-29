@@ -3012,13 +3012,7 @@ body.visual-mode .wrap{ max-width: 1400px; }
       ]);
     }
 
-    doc.querySelectorAll('.contact-email').forEach(function(el){
-      bindEditable(el,
-        function(){ return s.contactEmail || ''; },
-        function(v){ s.contactEmail = v; el.setAttribute('href', 'mailto:' + v); });
-    });
-
-    // Reseaux sociaux (sous la bio) : le rond de 42px est trop petit pour un
+    // Reseaux sociaux du site : le rond de 42px est trop petit pour un
     // contenteditable ou des ed-tools flottants, donc chaque icone s'edite au
     // clic (meme sequence de prompts que la liste laterale), et un bouton
     // "+ Lien" sous la rangee en ajoute un nouveau sans repasser par le

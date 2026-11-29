@@ -57,7 +57,7 @@
   // medium (ou portant ce tag), groupes depliés. L'ordre est celui des pastilles.
   var presetOrder = ['web', 'video', 'graphisme', 'audio', 'social', 'event', 'ecrit', 'journalisme', 'jeu'];
   var presetLabel = {
-    web: 'Web', video: 'Vidéo', graphisme: 'Graphisme', audio: 'Audio',
+    web: 'Web', video: 'Vidéo', graphisme: 'GFX', audio: 'Audio',
     social: 'Réseaux', event: 'Événementiel', ecrit: 'Écrit', journalisme: 'Journalisme', jeu: 'Jeux'
   };
   function porteLeTagOuMedium(p, t){
@@ -294,8 +294,7 @@
   // reconstruit les icones a chaque rendu (au lieu d'en garder en dur dans la
   // page) : ajouter/retirer un reseau dans /admin.html suffit, aucune page a
   // toucher. L'email est une entree comme une autre (platform:'email') : son
-  // adresse vient de site.contactEmail plutot que d'un champ url a elle,
-  // pour rester la seule source utilisee aussi par le bandeau de contact.
+  // adresse vient de site.contactEmail plutot que d'un champ url a elle.
   function applySocialLinks(site){
     document.querySelectorAll('.social-row').forEach(function(row){
       row.querySelectorAll('[data-social-link]').forEach(function(el){ el.remove(); });
@@ -400,11 +399,6 @@
       if (el && site[paire[1]]) el.innerHTML = titleWithAccent(site[paire[1]]);
     });
 
-    document.querySelectorAll('.js-contact-email-link').forEach(function(a){
-      if (!site.contactEmail) return;
-      a.href = 'mailto:' + site.contactEmail;
-      if (a.classList.contains('contact-email')) a.textContent = site.contactEmail;
-    });
     applySocialLinks(site);
   }
 
@@ -522,7 +516,7 @@
         (g ? '<h4>' + g + '</h4>' : '') +
         // sur le site public : juste les noms, en pastilles (le texte est deja
         // a gauche) ; l'editeur garde les cartes completes pour modifier les details
-        (window.__EDIT_MODE__ ? '' : '<div class="skill-chips' + (parGroupe[g].length === 4 ? '' : ' skills-list') + '">' + (parGroupe[g].length === 4 ? '<svg class="skill-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="stars-hard"><path d="M 13 8 L 30 20 L 40 34 L 43 49 L 76 47 L 80 72 L 47 77 L 43 49"/></g><g class="stars-soft"><path d="M 48 8 L 28 18 L 37 32 L 48 47 L 58 62 L 62 78 L 48 92 L 25 90"/></g></svg><i class="star-dot stars-hard" style="left:40%;top:34%" aria-hidden="true"></i><i class="star-dot stars-hard" style="left:43%;top:49%" aria-hidden="true"></i><i class="star-dot stars-hard" style="left:80%;top:72%" aria-hidden="true"></i><i class="star-dot stars-soft" style="left:28%;top:18%" aria-hidden="true"></i><i class="star-dot stars-soft" style="left:48%;top:47%" aria-hidden="true"></i><i class="star-dot stars-soft" style="left:62%;top:78%" aria-hidden="true"></i><i class="star-dot stars-soft" style="left:25%;top:90%" aria-hidden="true"></i>' : '')) +
+        (window.__EDIT_MODE__ ? '' : '<div class="skill-chips' + (parGroupe[g].length === 4 ? '' : ' skills-list') + '">' + (parGroupe[g].length === 4 ? '<svg class="skill-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="stars-hard"><path d="M 13 8 L 30 20 L 40 34 L 43 49 L 76 47 L 80 72 L 47 77 L 43 49"/></g><g class="stars-soft"><path d="M 48 8 L 28 18 L 37 32 L 48 47 L 58 62 L 62 78 L 48 92"/></g></svg><i class="star-dot stars-hard" style="left:40%;top:34%" aria-hidden="true"></i><i class="star-dot stars-hard" style="left:43%;top:49%" aria-hidden="true"></i><i class="star-dot stars-hard" style="left:80%;top:72%" aria-hidden="true"></i><i class="star-dot stars-soft" style="left:28%;top:18%" aria-hidden="true"></i><i class="star-dot stars-soft" style="left:48%;top:47%" aria-hidden="true"></i><i class="star-dot stars-soft" style="left:62%;top:78%" aria-hidden="true"></i>' : '')) +
         parGroupe[g].map(function(entry){
           var s = entry.s;
           if (!window.__EDIT_MODE__){
@@ -873,6 +867,15 @@
     '</div>';
   }
 
+  // Les deux anciennes adresses restent valides après la fusion de la fiche Echo Nexus.
+  function redirectLegacyEchoNexus(id, site, projects){
+    if (window.__EDIT_MODE__ || ['carte-visite-echo-nexus', 'dei-identite-visuelle'].indexOf(id) === -1) return false;
+    var destination = projects.find(function(p){ return p.id === 'dei-identite-echonexus'; });
+    if (!destination || destination.hidden || !groupVisible(site, destination.group)) return false;
+    window.location.replace('projet.html?id=' + encodeURIComponent(destination.id));
+    return true;
+  }
+
   function renderProjectDetail(site, projects){
     var container = document.getElementById('js-project-detail');
     if (!container) return;
@@ -886,6 +889,7 @@
       return;
     }
     if (!p){
+      if (redirectLegacyEchoNexus(id, site, projects)) return;
       document.title = 'Projet introuvable';
       container.innerHTML =
         '<div class="wrap" style="padding:80px 0; text-align:center;">' +
@@ -1638,7 +1642,7 @@
   // qu'elle contient bien ce qu'on cherche.
   var urlParams = new URLSearchParams(window.location.search);
   var tagActif = urlParams.get('tag') || null;
-  var catActif = urlParams.get('cat') || '';   // 'perso' | 'academique' | '' (tout)
+  var catActif = urlParams.get('cat') || '';
 
   // La page porte deux filtres independants : la categorie (perso/academique,
   // le stage compte comme academique) et le tag/preset. Le stage n'est plus
@@ -1683,7 +1687,7 @@
         return;
       }
 
-      // Vue par defaut : les groupes d'abord, puis les projets qui n'appartiennent
+      // Catalogue : les groupes d'abord, puis les projets qui n'appartiennent
       // a aucune entite. Un projet range dans un groupe n'apparait pas deux fois,
       // et les secondaires restent a l'ecart.
       var shown = window.__EDIT_MODE__ ? base : base.filter(function(p){ return !p.secondary; });
@@ -1706,10 +1710,35 @@
       });
       var libres = shown.filter(function(p){ return !p.group && !pris[p.id]; });
 
-      host.innerHTML = '<div class="grid">' +
+      var selection = [];
+      if (!window.__EDIT_MODE__ && !scope && host.classList.contains('projects-catalogue')){
+        var selectionIds = ['union-oasis-forest-site-web', 'chloe-ly-videos', 'manif-video'];
+        selectionIds.forEach(function(id){
+          var groupe = cartes.find(function(c){ return c.g.id === id; });
+          if (groupe){
+            selection.push(groupCardHTML(groupe.g, groupe.list, selection.length));
+          } else {
+            var projet = shown.find(function(p){ return p.id === id; });
+            if (projet) selection.push(cardHTML(projet, selection.length));
+          }
+        });
+        cartes = cartes.filter(function(c){ return selectionIds.indexOf(c.g.id) === -1; });
+        libres = libres.filter(function(p){ return selectionIds.indexOf(p.id) === -1; });
+      }
+
+      var catalogue = '<div class="grid">' +
         cartes.map(function(c, i){ return groupCardHTML(c.g, c.list, i); }).join('') +
         libres.map(function(p, i){ return cardHTML(p, cartes.length + i); }).join('') +
       '</div>';
+      host.innerHTML = selection.length
+        ? '<section class="catalogue-selection" aria-labelledby="catalogue-selection-title">' +
+            '<h2 id="catalogue-selection-title">À voir en premier</h2>' +
+            '<div class="grid catalogue-selection-grid">' + selection.join('') + '</div>' +
+          '</section>' +
+          '<section class="catalogue-rest" aria-labelledby="catalogue-rest-title">' +
+            '<h2 id="catalogue-rest-title">Autres projets</h2>' + catalogue +
+          '</section>'
+        : catalogue;
     });
     revealCards();
   }
@@ -1745,21 +1774,22 @@
     fins.sort(function(a, b){ return vus[b] - vus[a] || a.localeCompare(b); });
 
     function attr(v){ return String(v).replace(/"/g, '&quot;'); }
-    function pastille(cls, dataAttr, val, label, n, on){
-      return '<button type="button" class="tag-filter' + (on ? ' is-on' : '') + '" ' + dataAttr + '="' + attr(val) + '">' + label +
+    function pastille(dataAttr, val, label, n, on){
+      return '<button type="button" class="tag-filter' + (on ? ' is-on' : '') + '" aria-pressed="' + on + '" ' + dataAttr + '="' + attr(val) + '">' + label +
         (n != null ? '<span class="tag-count">' + n + '</span>' : '') + '</button>';
     }
 
-    // trois pastilles seulement (les mieux fournies), le reste derriere « + »
-    var tops = presets.slice().sort(function(a, b){ return b.n - a.n; }).slice(0, 3)
-      .map(function(x){ return x.key; });
-    var visibles = presets.filter(function(x){ return tops.indexOf(x.key) !== -1; });
-    var reste = presets.filter(function(x){ return tops.indexOf(x.key) === -1; });
+    // Raccourcis choisis, avec leurs compteurs dans la catégorie affichée.
+    var raccourcis = ['web', 'Montage', 'Tournage', 'graphisme'];
+    var visibles = raccourcis.map(function(key){
+      return presets.find(function(x){ return x.key === key; }) || { key: key, n: vus[key] || 0 };
+    }).filter(function(x){ return x.n > 0; });
+    var reste = presets.filter(function(x){ return raccourcis.indexOf(x.key) === -1; });
+    fins = fins.filter(function(t){ return raccourcis.indexOf(t) === -1; });
     var choisiCache = tagActif && !visibles.some(function(x){ return x.key === tagActif; });
 
-    // Perso / Académique à gauche, médiums à droite. Pas de bouton « Tout » :
-    // ne rien choisir = tout voir, et recliquer sur un choix l'enlève. Un tag
-    // cherche dans tout le portfolio (la catégorie est alors mise de côté).
+    // Perso / Académique, puis les raccourcis de compétence. Recliquer sur un choix
+    // l’enlève. Un tag cherche dans tout le portfolio (sans catégorie).
     var cats = [['perso', 'Perso'], ['academique', 'Académique']];
     var nbMenu = reste.length + fins.length;
 
@@ -1770,20 +1800,20 @@
 
     host.className = 'filter-zone';
     host.innerHTML =
-      '<div class="filter-row filter-cats">' +
-        cats.map(function(c){ return pastille('', 'data-cat', c[0], c[1], null, catActif === c[0]); }).join('') +
+      '<div class="filter-row filter-cats" role="group" aria-label="Contexte">' +
+        cats.map(function(c){ return pastille('data-cat', c[0], c[1], null, catActif === c[0]); }).join('') +
       '</div>' +
-      '<div class="filter-row filter-presets">' +
-        visibles.map(function(x){ return pastille('', 'data-tag', x.key, presetLabel[x.key], x.n, tagActif === x.key); }).join('') +
+      '<div class="filter-row filter-presets" role="group" aria-label="Compétences">' +
+        visibles.map(function(x){ return pastille('data-tag', x.key, presetLabel[x.key] || x.key, x.n, tagActif === x.key); }).join('') +
         (nbMenu
-          ? '<button type="button" class="filter-toggle filter-more' + (choisiCache ? ' is-active' : '') + '" aria-label="Plus de tags" aria-haspopup="true" title="Plus de tags">+' +
+          ? '<button type="button" class="filter-toggle filter-more' + (choisiCache ? ' is-active' : '') + '" aria-label="Plus de filtres" aria-expanded="' + filtresOuverts + '" aria-controls="js-more-project-filters" title="Plus de filtres">+' +
               (choisiCache ? '<span class="filter-chosen">' + (presetLabel[tagActif] || tagActif) + '</span>' : '') +
             '</button>'
           : '') +
       '</div>' +
       (nbMenu
-        ? '<div class="filter-menu-row' + (filtresOuverts ? '' : ' is-closed') + '">' +
-            '<div class="filter-menu" role="menu">' +
+        ? '<div class="filter-menu-row' + (filtresOuverts ? '' : ' is-closed') + '" id="js-more-project-filters">' +
+            '<div class="filter-menu">' +
               reste.map(function(x){ return itemMenu(x.key, presetLabel[x.key], x.n, tagActif === x.key); }).join('') +
               (reste.length && fins.length ? '<div class="filter-menu-sep"></div>' : '') +
               fins.map(function(t){ return itemMenu(t, t, vus[t], tagActif === t); }).join('') +
@@ -1797,14 +1827,17 @@
       e.stopPropagation();
       filtresOuverts = !filtresOuverts;
       menu.classList.toggle('is-closed', !filtresOuverts);
+      toggle.setAttribute('aria-expanded', filtresOuverts);
     });
     // le menu se referme au clic ailleurs ou sur Echap
     if (!window.__filtreMenuHook){
       window.__filtreMenuHook = true;
       var fermer = function(){
         filtresOuverts = false;
-        var m = document.querySelector('.filter-menu-row');
+        var m = document.getElementById('js-more-project-filters');
+        var trigger = document.querySelector('.filter-more');
         if (m) m.classList.add('is-closed');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
       };
       document.addEventListener('click', function(e){
         if (!e.target.closest || !e.target.closest('.filter-menu-row, .filter-toggle')) fermer();
@@ -1842,6 +1875,7 @@
       new URLSearchParams(window.location.search).get('id');
     var g = groupsOf(site).filter(function(x){ return x.id === id; })[0];
     if (!g || (!window.__EDIT_MODE__ && !groupVisible(site, g.id))){
+      if (!g && redirectLegacyEchoNexus(id, site, projects)) return;
       container.innerHTML = '<div class="wrap" style="padding:60px 0;text-align:center;color:var(--text-dim);">Groupe introuvable.</div>';
       return;
     }
@@ -1997,11 +2031,15 @@
     var cards = document.querySelectorAll('.card:not(.in)');
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        entries.forEach(function(e){
+          if (!e.isIntersecting) return;
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        });
       }, { threshold: 0.12 });
-      cards.forEach(function(c){ io.observe(c); });
+      cards.forEach(function(card){ io.observe(card); });
     } else {
-      cards.forEach(function(c){ c.classList.add('in'); });
+      cards.forEach(function(card){ card.classList.add('in'); });
     }
   }
 
@@ -2182,7 +2220,7 @@
     }, { passive: true });
     document.addEventListener('mouseover', function(e){
       var c = e.target.closest ? e.target.closest('.card[data-tip], .card[data-preview]') : null;
-      var body = !!(c && e.target.closest('.card-body'));
+      var body = !!(c && e.target.closest('.card-body') && !c.closest('.projects-catalogue'));
       if (c && c.classList.contains('card-group') && !body) c = null;
       if (c === tipCard && body === tipBody) return;
       cacherTip();

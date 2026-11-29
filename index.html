@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schoolbell&family=Homemade+Apple&family=Baloo+2:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=87">
+<link rel="stylesheet" href="style.css?v=105">
 <link rel="stylesheet" href="../ciel.css">
 
 <div class="topo-bg"></div>
@@ -49,17 +49,12 @@
            dans data.json — gérable depuis /admin.html. -->
       <div class="social-row"></div>
 
-      <!-- BOUTONS : ouvrent les sous-pages de projets (perso / académique) -->
-      <div class="nav-cards nav-cards-2" id="projets">
-        <a class="nav-card" href="projets.html?cat=perso" data-section-card="perso">
+      <!-- ACCÈS UNIQUE AUX PROJETS -->
+      <div class="nav-cards nav-cards-projects" id="projets">
+        <a class="nav-card" href="projets.html">
           <span class="nc-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="9" r="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
-          <span class="nc-title">Projets perso</span>
-          <span class="nc-sub">Graphisme, vidéo, audio, événementiel</span>
-        </a>
-        <a class="nav-card" href="projets.html?cat=academique" data-section-card="academique">
-          <span class="nc-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 4l9 4.5-9 4.5-9-4.5 9-4.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.5 10.6v4.4c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.4" stroke="currentColor" stroke-width="1.6"/></svg></span>
-          <span class="nc-title">Projets académiques</span>
-          <span class="nc-sub">Dont le stage chez En Esprit</span>
+          <span class="nc-title">Projets</span>
+          <svg class="nc-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
     </div>
@@ -78,10 +73,12 @@
       <div class="featured-heading">
         <div class="section-head">
           <span class="kicker" id="js-featured-kicker">Sélection</span>
-          <h2 id="js-featured-title">Projets mis en <span class="grad-text">avant</span></h2>
+          <div class="featured-title-line">
+            <h2 id="js-featured-title">Projets mis en <span class="grad-text">avant</span></h2>
+            <a class="featured-all-link" href="projets.html"><span aria-hidden="true">→</span> Voir tous les projets</a>
+          </div>
           <p id="js-featured-sub">Des réalisations représentatives, tous médiums confondus.</p>
         </div>
-        <a class="featured-all-link" href="projets.html"><span aria-hidden="true">→</span> Voir tous les projets</a>
       </div>
       <div class="grid" data-group="featured"></div>
     </div>
@@ -149,7 +146,6 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
             Voir mon CV
           </a>
-          <a class="pill-btn" href="#contact">Me contacter</a>
         </div>
       </div>
     </div>
@@ -162,18 +158,21 @@
     <div class="contact-band">
       <span class="eyebrow" style="justify-content:center; display:flex;">Contact</span>
       <h2>Un projet à monter, <span class="grad-text">une image à créer ?</span></h2>
-      <a class="contact-email js-contact-email-link" href="mailto:PLACEHOLDER@email.com">PLACEHOLDER@email.com</a>
+      <div class="social-row contact-social" role="group" aria-label="Réseaux sociaux"></div>
     </div>
     <div class="foot-meta">
       <div class="foot-left">
         <span>© <span id="year"></span> Adam</span>
         <span>Bruxelles, Belgique</span>
       </div>
-      <a href="admin.html" class="admin-link" aria-label="Panneau d'édition" title="Panneau d'édition">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7.5" cy="15.5" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M11 12l9-9M15 4l3 3M18 1l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <div class="foot-right">
+        <a class="foot-credit" href="https://nocturnz.xyz/portfolio/">powered by nocturnz.xyz</a>
+        <a href="admin.html" class="admin-link" aria-label="Panneau d'édition" title="Panneau d'édition">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7.5" cy="15.5" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M11 12l9-9M15 4l3 3M18 1l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
     </div>
   </div>
 </footer>
 
-<script src="script.js?v=78"></script>
+<script src="script.js?v=93"></script>
