@@ -20,7 +20,7 @@ Ce fichier dit quoi respecter et où on en est. À mettre à jour en fin de sess
    comme « créateur de contenu ». Ne citer aucun autre créateur, chaîne ou marque comme référence.
 4. **TristeJeu** : groupe dans ce portfolio, avec un projet par jeu. Ne jamais modifier le dossier du
    projet lui-même.
-5. **NGC Hub** : parler des outils (dock OBS, régie IRL), jamais de l'histoire du collectif.
+5. **NGC Dev** : parler des outils (NGC Hub, NGC Soft, NGC Switch), jamais de l'histoire du collectif.
 6. **Aucun son pendant les tests** : vidéos muettes, onglets fermés après usage.
 7. Adam écrit en français familier et décide sur retour visuel : proposer, montrer, itérer. Il corrige
    précisément ; ne pas généraliser une correction à autre chose que ce qu'il désigne.
@@ -118,7 +118,7 @@ Projet 360° : DEI-Belgique, TristeJeu, Identité visuelle d’Echo Nexus, AdamX
 `thumbnails-youtube`, `reel-tiktok`, `community-management-easypermis`, `nocturnz-edit`, `montage-video-long-format`.
 
 **Créés masqués, en attente de matière** (descriptions courtes déjà écrites, à compléter puis
-démasquer) : `ngc-dock-obs`, `ngc-regie-irl-srt`, `daybreak-smp`,
+démasquer) : `daybreak-smp`,
 `oasis-outil-admin`, `oasis-strategie-sponsoring`, `oasis-rapport-social-media`, `esprit-la-haine`, `esprit-workshops`, `pourquoi-tu-votes`, `feminitea`, `alertesinfos`.
 
 **Matière qu'Adam doit fournir** (ne pas l'inventer) :
@@ -501,23 +501,139 @@ Ce lot remplace le statut « non publié » des étapes locales ci-dessus.
   Graphisme (Chloé Ly x BASE). Description du Linktree (raisons données par Adam).
   CSS `v=84`, JS `v=67`.
 
-- 8 novembre 2026 — Groupe Daybreak masqué (`hidden`, ses projets disparaissent avec lui).
-  Manif déplacée en tête des projets perso hors groupe (ordre de `data.json`) : elle
-  s'affiche juste après les cartes de groupes. Publié sur `main` à la demande d'Adam.
-
-- 25 novembre 2026 — Galeries DEI : piles de photos sur une rangée, centrage des blocs, espace entre les visuels à lire et carrousels côte à côte quand la place suffit (Présentation et Stratégie digitale). CSS v=87, JS v=78.
-
-- 25 novembre 2026 — « Qui suis-je ? » masqué dans TristeJeu à la demande d’Adam.
-
-## Publication demandée – 29 novembre 2026
-
-- Accès unique aux projets sur l’accueil, lien vers le catalogue aligné sur la sélection.
-- Catalogue : Site web du club, groupe Chloé Ly et Manifestation à Bruxelles en tête.
-  Filtres Perso / Académique à gauche, Web / Montage / Tournage / GFX à droite.
-  Descriptions visibles, encarts compacts, libellé principal lisible et tags secondaires masqués.
-- Echo Nexus : proposition personnelle en premier, brief et rôle, puis résultat collectif.
-  Les anciennes adresses renvoient vers la fiche fusionnée.
-- Contact : icônes LinkedIn, Instagram et e-mail, crédit Nocturnz à droite.
-  Bloc stage avec le CV. Dernier segment décoratif des soft skills retiré.
-- CSS `v=105`, JS `v=93`. Le multipage DEI, le podcast et la justification
-  des descriptions longues ne font pas partie de ce lot.
+- 26 novembre 2026 — Essai local sur la page Projets : six fiches individuelles
+  proposées à l’arrivée, avec le rôle visible sur chaque carte. « Voir tous les
+  projets » ouvre le catalogue existant (`?vue=tous`). Les filtres continuent de
+  chercher dans le catalogue. CSS `v=92`, JS `v=80`.
+- Filtres de compétence placés en premier et présentés comme des boutons :
+  Web, Montage, Tournage, GFX et « + ». Perso et Académique restent en retrait.
+  Aperçu local vérifié. CSS `v=93`, JS `v=81`.
+- Sélection portée à neuf fiches : immersion Soolking, site du club Oasis
+  et articles de presse ajoutés. JS `v=82`, local.
+- La sélection commence par six cartes. Les trois suivantes apparaissent
+  ensemble au défilement. CSS `v=94`, JS `v=83`, local.
+- Nouvel essai local : galerie par compétence sous la barre de filtres.
+  Montage, Tournage, GFX et Web ouvrent chacun deux fiches. « Voir plus »
+  mène aux résultats du filtre, « Voir tous les projets » au catalogue.
+  CSS `v=95`, JS `v=84`.
+- 29 novembre 2026 — Rangées par compétence remplacées par une mosaïque
+  asymétrique. La compétence est inscrite sous chaque visuel. CSS `v=96`,
+  JS `v=85`, local.
+- Essai sur Echo Nexus : le recto de la proposition personnelle ouvre la
+  fiche et sert de miniature. Brief et contribution sous le visuel, planche
+  collective et cartes imprimées ensuite. En local.
+- Retour en local à la grille d’origine sur la page Projets : groupes puis
+  projets individuels, filtres de compétence mis en avant. Les essais de
+  sélection et de mosaïque sont retirés. CSS `v=97`, JS `v=86`.
+- Vignettes de la page Projets : libellé principal agrandi, description courte
+  affichée directement et tags secondaires et NEW masqués dans cette grille.
+  CSS `v=98`, JS `v=87`, local.
+- Encarts sous les vignettes resserrés : moins de marge autour de la
+  description et du titre. CSS `v=99`, local.
+- Léger dégradé noir derrière le libellé en bas à gauche des vignettes
+  de la page Projets. CSS `v=100`, local.
+- Filtres de la page Projets regroupés à gauche, avec Perso et Académique
+  dans un même bloc. Trois fiches accessibles directement avant le catalogue
+  par défaut : Chloé Ly × BASEBelgium, Echo Nexus et Nocturnz Review.
+  CSS `v=102`, JS `v=88`, local.
+- Alignement des filtres : Perso / Académique à gauche, tags et menu
+  supplémentaire à droite. CSS `v=103`, JS `v=89`, local.
+- « À voir en premier » : Site web du club Oasis, groupe Chloé Ly puis
+  Manifestation à Bruxelles. JS `v=90`, local.
+- Le bloc Stage garde le CV. Contact réunit les icônes LinkedIn, Instagram
+  et e-mail. Pas de séparateur au-dessus de Contact. Crédit Nocturnz à droite
+  du pied de page, avec lien vers son portfolio. CSS `v=105`, JS `v=92`, local.
+- Le point et le dernier trait au-dessus de « Touche-à-tout » sont retirés.
+  Lot publié le 29 novembre (`484c2d0`, JS `v=93`, CSS `v=105`).
+  Accueil, Projets, CSS, JS et données vérifiés sur le domaine public.
+- Deux fiches vidéo Oasis en local : Baby Futsal (trois reels), Récap de
+  match (export du 23 août 2025). MP4 en 9:16 et miniatures tirés des exports
+  d’origine, sans lecteur TikTok. JS `v=94`.
+- Deux fiches vidéo ajoutées en local à partir des fichiers fournis par Adam :
+  Ilonka Club — Reels (deux clips) et Formats courts — En Esprit (cinq clips
+  dans Stage chez En Esprit → Vidéos). MP4 en 9:16 avec miniatures extraites
+  des clips. L’ancienne fiche graphique Ilonka reste masquée.
+- Sur mobile, navigation élargie, pied de page et filtres alignés. Le bloc
+  Stage est raccourci et les cartes du carrousel sont visibles dès leur
+  création. CSS `v=106`, JS `v=95`, local.
+- Les onze copies MP4 importées pour Ilonka, En Esprit et Oasis sont retirées.
+  Les quatre fiches restent masquées en attendant les liens YouTube d’Adam.
+- Essai local d’accueil : trois entrées illustrées, Montage & tournage, Web et
+  Graphisme. Chaque entrée ouvre le filtre correspondant du catalogue.
+  CSS `v=107`, JS `v=95`.
+- Adam place les entrées Vidéo, Web et Graphisme à la place de « Projets mis
+  en avant », entre le favori et À propos. Le bouton Projets revient dans
+  l’intro. Essai local, CSS `v=108`.
+- Essai local d’accueil : slides Community management, Production vidéo et
+  Web, chiffres rattachés à leur source dans le portfolio, carrousel des
+  formats verticaux et outils Nocturnz / NGC Hub. CSS `v=110`, JS `v=97`.
+- Accueil local sans onglets : Community management, Vidéo, puis Web dans
+  le fil de la page. Dans Vidéo, les visuels 9:16 couvrent les cartes et les
+  statistiques sont superposées. Boucle automatique, glissement et pause
+  discrète. Aperçus YouTube chargés à la demande. CSS `v=111`, JS `v=98`.
+- Le carrousel 9:16 est sur la page Projets, dans le filtre Vidéo. La section
+  Vidéo de l’accueil pointe vers ce filtre. CSS `v=112`, JS `v=99`, local.
+- Community management, Vidéo et Web défilent dans un carrousel sur l’accueil.
+  Les outils Nocturnz et NGC Hub passent sous Contact, dans « WIP ».
+  Les cartes sont centrées avec les voisines visibles, glissement en boucle
+  et points de navigation. CSS `v=115`, JS `v=102`, local.
+- Cartes du carrousel d’accueil resserrées sous l’image : texte court,
+  statistiques compactes et espace vide retiré. CSS `v=116`, local.
+- Carrousel thématique compact déplacé entre « À voir en premier » et
+  « Autres projets ». Sur l’accueil, le bouton devient « Tous mes projets »
+  et les projets mis en avant reviennent en grille sous le favori.
+  CSS `v=117`, JS `v=103`, local.
+- Les filtres sont dans « Tous les projets », sous le carrousel thématique,
+  et s’appliquent à la grille de cette section. Les cartes des thématiques
+  reprennent les feuilles décalées des groupes. CSS `v=120`, JS `v=104`.
+- Même sélection sur l’accueil et dans « À voir en premier » : site du club,
+  Chloé Ly et manifestation à Bruxelles. Les cartes thématiques filtrent la
+  grille au clic. Navigation latérale en boucle, indicateur toujours au
+  centre. Plus d’espace après la sélection, filtres rapprochés du carrousel,
+  titre et trait retirés au-dessus des filtres. CSS `v=121`, JS `v=105`.
+- Thématiques glissables à la souris et flèches discrètes à hauteur des cartes.
+  Les formats 9:16 passent dans Réseaux (Community management) et montrent
+  les reels eux-mêmes. Sous Contact, carrousels Nocturnz et NGC Hub avec les
+  projets individuels et leur statut. CSS `v=124`, JS `v=108`, local.
+- Boutique au-dessus de Contact : un seul encart contient les carrousels
+  Nocturnz et NGC Hub. Les filtres Perso et Académique reprennent le style
+  des compétences. Les flèches sont rapprochées et la pastille reste dans
+  le menu. CSS `v=125`, JS `v=109`, local.
+- Boutique en encart uni avec une introduction et six cartes fixes. Menu
+  Accueil / Projets / À propos / Boutique / Contact. Sur écran étroit, une
+  thématique visible et les trois projets prioritaires sur une rangée
+  défilable. Filtres masqués, flèches nues, clic latéral pour recentrer et
+  formats verticaux réduits. CSS `v=127`, JS `v=111`, local.
+- L’encart devient « Outils pour les créateurs » avec un fond uni plus sombre,
+  un titre et une introduction alignés à gauche. Lien Boutique retiré du
+  menu. CSS `v=128`, local.
+- Nocturnz et NGC Hub présentés à gauche de leurs cartes respectives, avec
+  les groupes empilés sur petit écran. Plus d’espace avant la grille du
+  catalogue. CSS `v=129`, JS `v=112`, local.
+- Le bouton « Voir mon CV » est à droite du texte de recherche de stage.
+  CSS `v=130`, local.
+- Le titre et les dates sont centrés dans le bloc à côté du bouton.
+  CSS `v=131`, local.
+- Thématiques en 4:3 avec titres centrés et flèches alignées. Les filtres se
+  déplient avant la grille. La molette verticale défile la page au-dessus des
+  rangées. Les outils Nocturnz et NGC Dev défilent chacun sur une rangée de
+  projets individuels, avec des miniatures au format 16:10 de la galerie.
+  Les cartes du catalogue, de la sélection et des carrousels ont des largeurs
+  définies par palier. NGC Dev rassemble NGC Hub, NGC Soft et NGC Switch.
+  CSS `v=133`, JS `v=114`, local.
+- Les deux rangées d’outils défilent sans bouton pause/lecture. CSS `v=134`, local.
+- Les coins des cartes Formats verticaux ont un rayon de 8 px. CSS `v=135`, local.
+- Les commandes des filtres sont en texte, alignées avec « Filtres ». Perso et
+  Académique restent près du déclencheur, les compétences sont à droite.
+  Le fond bleu apparaît au survol. CSS `v=140`, local.
+- Le retour d’une fiche rejoint son point d’entrée dans le portfolio et
+  conserve le filtre du catalogue. JS `v=115`, local.
+- Les rangées d’outils défilent à 22 px/s et reprennent après 650 ms
+  d’inactivité. Leurs cartes reprennent l’agrandissement de la grille au
+  survol. CSS `v=141`, JS `v=116`, local.
+- Les sélections défilent en boucle si leurs cartes débordent. Les thématiques
+  avancent par carte et montrent davantage les cartes voisines en volet étroit.
+  Le bouton CV garde son icône, et l’espace entre les paragraphes d’À propos
+  revient à 14 px hors animation. CSS `v=142`, JS `v=117`.
+- Repères GitHub du 30 novembre 2026 · `portfolio-2026-11-30-avant` pour
+  la version précédente, `portfolio-2026-11-30` pour cette version.

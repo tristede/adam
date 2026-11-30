@@ -69,7 +69,7 @@
         "title": "Union Oasis Forest",
         "desc": "Club de futsal D2 · communication, site web, outils numériques",
         "thumb": "images/thumbs/union-oasis-forest-miniature-1787866364017-0.webp",
-        "featured": true,
+        "featured": false,
         "pageDesc": "Au sein de l’Union Oasis Forest, club de futsal bruxellois, je travaille sur la communication et les outils numériques : identité visuelle, contenus pour les réseaux et site web du club."
       },
       {
@@ -78,7 +78,7 @@
         "title": "Stage chez En Esprit",
         "desc": "8 semaines · média urbain bruxellois",
         "thumb": "images/stage-chez-en-esprit-miniature-1791190065475-0.webp",
-        "featured": true,
+        "featured": false,
         "socialLinks": [
           {
             "platform": "instagram",
@@ -117,18 +117,17 @@
         "title": "Nocturnz",
         "desc": "Outils pour présenter, organiser et partager ses projets",
         "thumb": "images/thumbs/nocturnz-portfolio-en-ligne-miniature-1790900861949-0.webp",
-        "featured": true,
+        "featured": false,
         "pageDesc": "Nocturnz est une suite d’outils que je développe pour créer, organiser et partager. Elle comprend un moteur de portfolio, un outil de retours vidéo et une application de listes."
       },
       {
-        "id": "ngc-hub",
+        "id": "ngc-dev",
         "kicker": "Stream",
-        "title": "NGC Hub",
-        "desc": "Outils construits autour de mon stream",
+        "title": "NGC Dev",
+        "desc": "Overlays, automatisation OBS et installation du setup live",
         "thumb": "",
         "featured": false,
-        "pageDesc": "Une collection d’outils pensés pour faciliter la régie et les usages autour du streaming.",
-        "hidden": true
+        "pageDesc": "Je développe des outils pour gérer mes lives Twitch et TikTok, automatiser les changements de scène et préparer mon setup OBS."
       },
       {
         "id": "daybreak",
@@ -203,8 +202,8 @@
     "stageCta": {
       "enabled": true,
       "kicker": "Disponible dès janvier 2027",
-      "title": "Recherche de stage BAC 3 (janvier – avril 2027)",
-      "text": "Communication, audiovisuel ou community management."
+      "title": "Recherche de stage BAC 3",
+      "text": "Janvier – avril 2027"
     },
     "skills": [
       {
@@ -402,6 +401,46 @@
       "hidden": true
     },
     {
+      "id": "oasis-baby-futsal",
+      "title": "Baby Futsal",
+      "year": 2025,
+      "current": false,
+      "ctx": "perso",
+      "medium": "video",
+      "tags": [
+        "Vidéo",
+        "Montage"
+      ],
+      "desc": "Séance encadrée · exercices et jeux en salle",
+      "longDesc": "Trois reels tournés pendant une séance de Baby Futsal à l’Union Oasis Forest. Les vidéos suivent les exercices et les jeux des jeunes avec leur coach.",
+      "featured": false,
+      "hidden": true,
+      "assets": [],
+      "thumb": "images/thumbs/oasis-baby-futsal.webp",
+      "subProjects": [],
+      "group": "union-oasis-forest"
+    },
+    {
+      "id": "oasis-recap-match",
+      "title": "Récap de match",
+      "year": 2025,
+      "current": false,
+      "ctx": "perso",
+      "medium": "video",
+      "tags": [
+        "Vidéo",
+        "Montage"
+      ],
+      "desc": "Temps forts d’une rencontre · format vertical",
+      "longDesc": "Un montage court pour les réseaux de l’Union Oasis Forest à partir des temps forts du match du 23 août 2025.",
+      "featured": false,
+      "hidden": true,
+      "assets": [],
+      "thumb": "images/thumbs/oasis-recap-match.webp",
+      "subProjects": [],
+      "group": "union-oasis-forest"
+    },
+    {
       "id": "union-oasis-forest-site-web",
       "title": "Site web du club",
       "year": 2025,
@@ -413,7 +452,7 @@
       ],
       "desc": "Conçu de A à Z · galerie, partenaires, inscriptions",
       "longDesc": "Un site pour le club\nSite officiel conçu avec Claude Code : présentation du club et des équipes, galerie, partenaires et inscription en ligne. Le projet accompagne aussi la structuration de la communication et des outils du club.\n\nInfrastructure\nLe site est composé de pages statiques HTML, CSS et JavaScript hébergées sur GitHub Pages. Des fichiers de données alimentent les contenus, avec une interface de gestion pour faciliter les mises à jour.\n\nInscriptions et administration\nLe formulaire d’inscription communique avec un outil d’administration séparé, construit autour d’un Cloudflare Worker et de bases Notion. L’équipe peut ainsi gérer les inscriptions et d’autres informations du club depuis une interface dédiée.",
-      "featured": false,
+      "featured": true,
       "assets": [
         {
           "type": "image",
@@ -459,36 +498,6 @@
       "subProjects": [],
       "thumb": "images/thumbs/nocturnz-portfolio-en-ligne-miniature-1790900861949-0.webp",
       "group": "nocturnz"
-    },
-    {
-      "id": "manif-video",
-      "title": "Manifestation à Bruxelles",
-      "year": 2026,
-      "current": false,
-      "ctx": "perso",
-      "medium": "video",
-      "tags": [
-        "Vidéo",
-        "Montage",
-        "Tournage"
-      ],
-      "desc": "Tournage · +25 000 vues sur X, Instagram et TikTok",
-      "longDesc": "Images tournées à Bruxelles pendant la manifestation du 9 octobre 2026.\nPrès de 26 000 vues cumulées sur X, Instagram et TikTok.\nX : 6 909 vues (5 411 uniques), 15 639 impressions, 1 784 engagements.\nInstagram (reel) : 10 560 vues, 734 j'aime, 80 republications, 58 enregistrements.\nTikTok : 8 408 vues, 768 j'aime, 98 partages, 83 enregistrements.",
-      "featured": false,
-      "hidden": false,
-      "link": "",
-      "embed": false,
-      "assets": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=4NEu4Gj9F0c",
-          "hidden": false,
-          "size": "lg"
-        }
-      ],
-      "thumb": "images/thumbs/manif-video-miniature.webp",
-      "subProjects": [],
-      "newUntil": "2026-12-04"
     },
     {
       "id": "evenementiel-stand-zennit",
@@ -553,6 +562,24 @@
       "subProjects": [],
       "hidden": true,
       "longDesc": "Identité visuelle et affiche promotionnelle pour un showcase événementiel."
+    },
+    {
+      "id": "ilonka-reels",
+      "title": "Ilonka Club — Reels",
+      "year": 2025,
+      "current": false,
+      "ctx": "perso",
+      "medium": "video",
+      "tags": [
+        "Vidéo",
+        "Montage"
+      ],
+      "desc": "Deux formats courts · ambiance de soirée",
+      "featured": false,
+      "hidden": true,
+      "assets": [],
+      "thumb": "images/thumbs/ilonka-reels.webp",
+      "subProjects": []
     },
     {
       "id": "ecriture-enregistrement-mixage-chant-rap",
@@ -826,12 +853,8 @@
           "type": "image",
           "url": "images/projet-360-dei-belgique-multipage-strategique-1787781100008-0.webp",
           "hidden": false,
-          "size": "lg",
-          "pos": {
-            "x": 132,
-            "y": 0,
-            "w": 460
-          }
+          "size": "md",
+          "pile": "multipage"
         },
         {
           "type": "doc",
@@ -857,12 +880,8 @@
           "type": "image",
           "url": "images/projet-360-dei-belgique-multipage-strategique-1787781375450-0.webp",
           "hidden": false,
-          "size": "lg",
-          "pos": {
-            "x": 36,
-            "y": 381,
-            "w": 460
-          }
+          "size": "sm",
+          "pile": "multipage"
         }
       ],
       "thumb": "images/projet-360-dei-belgique-multipage-strategique-1787781100008-0.webp",
@@ -1825,8 +1844,8 @@
       "group": "nocturnz"
     },
     {
-      "id": "ngc-dock-obs",
-      "title": "Dock OBS d'autorégie",
+      "id": "ngc-hub",
+      "title": "NGC Hub",
       "year": 2026,
       "current": false,
       "ctx": "perso",
@@ -1834,20 +1853,20 @@
       "tags": [
         "Web"
       ],
-      "desc": "Scène selon qui parle, zoom sur les temps forts",
-      "longDesc": "Un dock OBS qui bascule la scène selon la personne qui parle et zoome sur les temps forts.",
+      "desc": "Twitch et TikTok réunis · chat, alertes et overlays OBS",
+      "longDesc": "Un serveur local regroupe les événements de Twitch et TikTok et les transmet aux modules du Hub. Le tableau de bord permet de gérer le chat, les alertes et la lecture des messages via Speaker.bot. Un éditeur à calques compose les overlays, qui s’affichent dans OBS comme sources navigateur.",
       "featured": false,
-      "hidden": true,
+      "hidden": false,
       "link": "",
       "embed": false,
       "assets": [],
       "thumb": "",
       "subProjects": [],
-      "group": "ngc-hub"
+      "group": "ngc-dev"
     },
     {
-      "id": "ngc-regie-irl-srt",
-      "title": "Régie IRL en SRT",
+      "id": "ngc-soft",
+      "title": "NGC Soft",
       "year": 2026,
       "current": false,
       "ctx": "perso",
@@ -1855,16 +1874,37 @@
       "tags": [
         "Web"
       ],
-      "desc": "Transmission vidéo vers OBS pour diffuser sur Twitch",
-      "longDesc": "Régie pour streamer en IRL : flux SRT vers OBS, utilisée sur ma chaîne Twitch.",
+      "desc": "Installateur Windows et plugin OBS en préparation",
+      "longDesc": "Le projet vise à installer et configurer un environnement de live sur Windows. L’installateur doit préparer OBS et ses dépendances. Le plugin OBS est prévu pour lancer NGC Hub et appliquer une session avec ses scènes, sources et réglages audio. Le projet en est à l’inventaire et à la définition de l’architecture.",
       "featured": false,
-      "hidden": true,
+      "hidden": false,
       "link": "",
       "embed": false,
       "assets": [],
       "thumb": "",
       "subProjects": [],
-      "group": "ngc-hub"
+      "group": "ngc-dev"
+    },
+    {
+      "id": "ngc-switch",
+      "title": "NGC Switch",
+      "year": 2026,
+      "current": false,
+      "ctx": "perso",
+      "medium": "web",
+      "tags": [
+        "Web"
+      ],
+      "desc": "Changement automatique de scène OBS pour les lives à deux",
+      "longDesc": "Un dock OBS conçu pour les lives Minecraft à deux. Il alterne entre les points de vue des joueurs, le split et la caméra selon les voix et les événements du jeu. Des profils adaptent le rythme des changements selon la session, par exemple en horreur, en PvP ou en survie.",
+      "featured": false,
+      "hidden": false,
+      "link": "",
+      "embed": false,
+      "assets": [],
+      "thumb": "",
+      "subProjects": [],
+      "group": "ngc-dev"
     },
     {
       "id": "daybreak-smp",
@@ -2051,7 +2091,7 @@
     {
       "id": "pourquoi-tu-votes",
       "title": "« Pourquoi tu votes ? »",
-      "year": 2025,
+      "year": 2024,
       "current": false,
       "ctx": "academique",
       "medium": "audio",
@@ -2059,13 +2099,24 @@
         "Audio",
         "Mixage audio"
       ],
-      "desc": "Micro-trottoir radio · montage, mixage",
-      "longDesc": "",
+      "desc": "Micro-trottoir radio · enregistrement, montage, mixage",
+      "longDesc": "Encadrés par le journaliste Himad Messoudi, nous sommes allés à la rencontre des habitants d'Anderlecht, dans les quartiers de Saint-Guidon, Marius Renard et Peterbos, pour parler des élections communales d'octobre 2024.",
       "featured": false,
-      "hidden": true,
+      "hidden": false,
       "link": "",
       "embed": false,
-      "assets": [],
+      "assets": [
+        {
+          "type": "audio",
+          "url": "https://soundcloud.com/adamxbc/pourquoi-tu-votes-anderlecht?utm_source=clipboard&utm_campaign=wtshare&utm_medium=widget&utm_content=https%253A%252F%252Fsoundcloud.com%252Fadamdrk%252Fpourquoi-tu-votes-anderlecht",
+          "hidden": false,
+          "pos": {
+            "x": 277,
+            "y": 0,
+            "w": 727
+          }
+        }
+      ],
       "thumb": "",
       "subProjects": []
     },
@@ -2106,6 +2157,36 @@
       "assets": [],
       "thumb": "",
       "subProjects": []
+    },
+    {
+      "id": "manif-video",
+      "title": "Manifestation à Bruxelles",
+      "year": 2026,
+      "current": false,
+      "ctx": "perso",
+      "medium": "video",
+      "tags": [
+        "Vidéo",
+        "Montage",
+        "Tournage"
+      ],
+      "desc": "Tournage · +25 000 vues sur X, Instagram et TikTok",
+      "longDesc": "Images tournées à Bruxelles pendant la manifestation du 9 octobre 2026.\nPrès de 26 000 vues cumulées sur X, Instagram et TikTok.\nX : 6 909 vues (5 411 uniques), 15 639 impressions, 1 784 engagements.\nInstagram (reel) : 10 560 vues, 734 j'aime, 80 republications, 58 enregistrements.\nTikTok : 8 408 vues, 768 j'aime, 98 partages, 83 enregistrements.",
+      "featured": true,
+      "hidden": false,
+      "link": "",
+      "embed": false,
+      "assets": [
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=4NEu4Gj9F0c",
+          "hidden": false,
+          "size": "lg"
+        }
+      ],
+      "thumb": "images/thumbs/manif-video-miniature.webp",
+      "subProjects": [],
+      "newUntil": "2026-12-04"
     },
     {
       "id": "tristejeu-tristeparty",
@@ -2392,6 +2473,26 @@
         }
       ],
       "thumb": "images/thumbs/feminitea-spill-the-tea.webp",
+      "subProjects": [],
+      "group": "en-esprit-videos"
+    },
+    {
+      "id": "en-esprit-formats-courts",
+      "title": "Formats courts — En Esprit",
+      "year": 2025,
+      "current": false,
+      "ctx": "academique",
+      "medium": "video",
+      "tags": [
+        "Vidéo",
+        "Montage"
+      ],
+      "desc": "Micro-trottoir, entretien et coulisses",
+      "longDesc": "Cinq vidéos verticales réalisées pendant mon stage chez En Esprit. La sélection réunit des formats variés, dont un micro-trottoir auprès du public de Soolking et les coulisses d’une journée avec Slice.",
+      "featured": false,
+      "hidden": true,
+      "assets": [],
+      "thumb": "images/thumbs/en-esprit-formats-courts.webp",
       "subProjects": [],
       "group": "en-esprit-videos"
     },

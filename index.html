@@ -15,15 +15,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schoolbell&family=Homemade+Apple&family=Baloo+2:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=105">
+<link rel="stylesheet" href="style.css?v=142">
 <link rel="stylesheet" href="../ciel.css">
 
 <div class="topo-bg"></div>
 <div class="starfield" aria-hidden="true"><span></span></div>
 
 <header class="site-nav">
-  <nav class="links">
-    <a href="#projets">Projets</a>
+  <nav class="links" aria-label="Navigation principale">
+    <a href="/" aria-current="page">Accueil</a>
+    <a href="projets.html">Projets</a>
     <a href="#apropos">À propos</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -44,16 +45,11 @@
         Enfant d'internet, créatif volatile.<br>
         Montage vidéo 🎬, graphisme, mixage audio 🎧 : je passe de l'un à l'autre.
       </p>
-      <!-- Les icônes de réseaux sociaux (email compris) sont injectées ici
-           par script.js (applySocialLinks), à partir de site.socialLinks
-           dans data.json — gérable depuis /admin.html. -->
       <div class="social-row"></div>
-
-      <!-- ACCÈS UNIQUE AUX PROJETS -->
       <div class="nav-cards nav-cards-projects" id="projets">
         <a class="nav-card" href="projets.html">
-          <span class="nc-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="9" r="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
-          <span class="nc-title">Projets</span>
+          <span class="nc-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="9" r="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          <span class="nc-title">Tous mes projets</span>
           <svg class="nc-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
@@ -67,20 +63,12 @@
     </div>
   </section>
 
-  <!-- PROJETS MIS EN AVANT -->
   <section class="projects-section" id="mis-en-avant">
     <div class="wrap">
-      <div class="featured-heading">
-        <div class="section-head">
-          <span class="kicker" id="js-featured-kicker">Sélection</span>
-          <div class="featured-title-line">
-            <h2 id="js-featured-title">Projets mis en <span class="grad-text">avant</span></h2>
-            <a class="featured-all-link" href="projets.html"><span aria-hidden="true">→</span> Voir tous les projets</a>
-          </div>
-          <p id="js-featured-sub">Des réalisations représentatives, tous médiums confondus.</p>
-        </div>
+      <div class="section-head landing-heading">
+        <h2 id="js-featured-title">Projets mis en <span class="grad-text">avant</span></h2>
       </div>
-      <div class="grid" data-group="featured"></div>
+      <div class="grid featured-grid" data-group="featured" role="group" aria-labelledby="js-featured-title" tabindex="0"></div>
     </div>
   </section>
 
@@ -139,14 +127,31 @@
       <div class="timeline" id="js-timeline"></div>
 
       <div class="stage-cta" id="js-stage-cta">
-        <h3 id="js-stage-cta-title">Stage de 3e recherché (2026 – 2027)</h3>
-        <p id="js-stage-cta-text">Communication, création de contenu ou community management — CV et portfolio sur demande.</p>
-        <div class="stage-cta-actions">
-          <a class="pill-btn" href="cv.pdf" data-cv-viewer aria-label="Voir le CV">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
-            Voir mon CV
-          </a>
+        <div class="stage-cta-copy">
+          <h3 id="js-stage-cta-title">Recherche de stage BAC 3</h3>
+          <p id="js-stage-cta-text">Janvier – avril 2027</p>
         </div>
+        <a class="pill-btn" href="cv.pdf" data-cv-viewer aria-label="Voir le CV">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+          Voir mon CV
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects-section boutique-section" id="outils" aria-labelledby="boutique-title">
+    <div class="wrap">
+      <div class="boutique-panel">
+        <header class="section-head boutique-heading">
+          <h2 id="boutique-title">Outils pour les créateurs</h2>
+          <p>Je développe des outils pour créer un portfolio, organiser ses projets, annoter ses montages et gérer ses lives.</p>
+        </header>
+        <section class="creator-tool-group" aria-label="Nocturnz">
+          <div class="creator-tool-grid" id="nocturnz-tools" data-creator-tools="nocturnz" role="group" aria-label="Outils Nocturnz" tabindex="0"></div>
+        </section>
+        <section class="creator-tool-group" aria-label="NGC Dev">
+          <div class="creator-tool-grid" id="ngc-tools" data-creator-tools="ngc-dev" role="group" aria-label="Outils NGC Dev" tabindex="0"></div>
+        </section>
       </div>
     </div>
   </section>
@@ -166,7 +171,7 @@
         <span>Bruxelles, Belgique</span>
       </div>
       <div class="foot-right">
-        <a class="foot-credit" href="https://nocturnz.xyz/portfolio/">powered by nocturnz.xyz</a>
+        <a class="foot-credit" href="https://nocturnz.xyz/portfolio/">Site par Nocturnz</a>
         <a href="admin.html" class="admin-link" aria-label="Panneau d'édition" title="Panneau d'édition">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7.5" cy="15.5" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M11 12l9-9M15 4l3 3M18 1l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -175,4 +180,4 @@
   </div>
 </footer>
 
-<script src="script.js?v=93"></script>
+<script src="script.js?v=117"></script>

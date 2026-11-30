@@ -15,15 +15,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schoolbell&family=Homemade+Apple&family=Baloo+2:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=105">
+<link rel="stylesheet" href="style.css?v=142">
 <link rel="stylesheet" href="../ciel.css">
 
 <div class="topo-bg"></div>
 <div class="starfield" aria-hidden="true"><span></span></div>
 
 <header class="site-nav">
-  <nav class="links">
-    <a href="/#projets">Projets</a>
+  <nav class="links" aria-label="Navigation principale">
+    <a href="/">Accueil</a>
+    <a href="projets.html" aria-current="page">Projets</a>
     <a href="/#apropos">À propos</a>
     <a href="/#contact">Contact</a>
   </nav>
@@ -39,10 +40,125 @@
       <div class="section-head">
         <h1>Projets</h1>
       </div>
-      <!-- les filtres et la grille sont construits par script.js -->
-      <div id="js-tag-filters"></div>
     </div>
-    <div class="wrap projects-catalogue" data-projects-page></div>
+    <div class="wrap projects-catalogue">
+      <section class="catalogue-selection" aria-labelledby="catalogue-selection-title" hidden>
+        <h2 id="catalogue-selection-title">À voir en premier</h2>
+        <div class="grid catalogue-selection-grid" id="catalogue-selection-grid" role="group" aria-labelledby="catalogue-selection-title" tabindex="0"></div>
+      </section>
+      <section class="catalogue-themes" id="catalogue-themes" aria-label="Thématiques">
+        <div class="centered-carousel-track catalogue-theme-track" id="catalogue-theme-track" role="group" aria-label="Carrousel des thématiques" tabindex="0">
+          <article class="landing-story card-deck is-current" id="theme-community">
+            <a class="card card-group in" href="projets.html?tag=social#tous-les-projets" data-theme-filter="social" aria-label="Filtrer les projets · Community management">
+              <div class="thumb has-img">
+                <img class="thumb-img" src="images/thumbs/union-oasis-forest-miniature-1787866364017-0.webp" alt="" loading="lazy">
+                <h2>Community management</h2>
+              </div>
+            </a>
+            <span class="deck-sheet deck-sheet-1" aria-hidden="true"></span>
+            <span class="deck-sheet deck-sheet-2" aria-hidden="true"></span>
+          </article>
+
+          <article class="landing-story card-deck" id="video">
+            <a class="card card-group in" href="projets.html?tag=video#tous-les-projets" data-theme-filter="video" aria-label="Filtrer les projets · Vidéo">
+              <div class="thumb has-img">
+                <img class="thumb-img" src="images/thumbs/chloe-ly-x-basebelgium-miniature-1790900488576-0.webp" alt="" loading="lazy">
+                <h2>Vidéo</h2>
+              </div>
+            </a>
+            <span class="deck-sheet deck-sheet-1" aria-hidden="true"></span>
+            <span class="deck-sheet deck-sheet-2" aria-hidden="true"></span>
+          </article>
+
+          <article class="landing-story card-deck" id="web">
+            <a class="card card-group in" href="projets.html?tag=web#tous-les-projets" data-theme-filter="web" aria-label="Filtrer les projets · Web">
+              <div class="thumb has-img">
+                <img class="thumb-img" src="images/union-oasis-forest-site-web-accueil.webp" alt="" loading="lazy">
+                <h2>Web</h2>
+              </div>
+            </a>
+            <span class="deck-sheet deck-sheet-1" aria-hidden="true"></span>
+            <span class="deck-sheet deck-sheet-2" aria-hidden="true"></span>
+          </article>
+        </div>
+        <div class="centered-carousel-controls" role="group" aria-label="Navigation des thématiques" hidden>
+          <button class="carousel-arrow" type="button" aria-label="Thématique précédente" aria-controls="catalogue-theme-track" data-slide-step="-1"></button>
+          <button class="carousel-arrow" type="button" aria-label="Thématique suivante" aria-controls="catalogue-theme-track" data-slide-step="1"></button>
+        </div>
+      </section>
+      <section class="catalogue-rest" id="tous-les-projets" aria-label="Tous les projets">
+        <details class="projects-catalogue-header catalogue-filters">
+          <summary>Filtres<span id="js-current-project-filter"></span></summary>
+          <div id="js-tag-filters"></div>
+        </details>
+        <section id="formats-verticaux" aria-labelledby="formats-title" hidden>
+          <div class="format-heading">
+            <div class="section-head landing-heading">
+              <h2 id="formats-title">Formats <span class="grad-text">verticaux</span></h2>
+            </div>
+            <button class="format-icon format-pause" type="button" aria-label="Mettre en pause le défilement" aria-controls="format-carousel" aria-pressed="false" data-carousel-pause>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="icon-pause" d="M4 3h2v10H4zm6 0h2v10h-2z"/><path class="icon-play" d="M5 3l8 5-8 5z"/></svg>
+            </button>
+          </div>
+
+          <div class="format-track" id="format-carousel" aria-label="Formats verticaux">
+            <article class="format-case">
+              <img class="format-art" src="images/thumbs/ilonka-reels.webp" alt="" loading="lazy">
+              <div class="format-top"><span class="format-type">Ilonka Club</span></div>
+              <div class="format-copy">
+                <h3>Reel de soirée</h3>
+                <p>Format court tourné en club.</p>
+              </div>
+            </article>
+
+            <article class="format-case">
+              <img class="format-art" src="images/thumbs/en-esprit-formats-courts.webp" alt="" loading="lazy">
+              <div class="format-top"><span class="format-type">En Esprit</span></div>
+              <div class="format-copy">
+                <h3>Micro-trottoir · Soolking</h3>
+                <p>Réactions du public au concert.</p>
+              </div>
+            </article>
+
+            <article class="format-case">
+              <img class="format-art" src="images/thumbs/oasis-recap-match.webp" alt="" loading="lazy">
+              <div class="format-top"><span class="format-type">Union Oasis Forest</span></div>
+              <div class="format-copy">
+                <h3>Récap de match</h3>
+                <p>Temps forts du match du 23 août 2025.</p>
+              </div>
+            </article>
+
+            <article class="format-case">
+              <img class="format-art" src="images/thumbs/oasis-baby-futsal.webp" alt="" loading="lazy">
+              <div class="format-top"><span class="format-type">Union Oasis Forest</span></div>
+              <div class="format-copy">
+                <h3>Baby Futsal</h3>
+                <p>Exercices et jeux pendant une séance.</p>
+              </div>
+            </article>
+
+            <article class="format-case format-case-quick">
+              <div class="format-top">
+                <span class="format-type">AdamXBC</span>
+                <a class="format-icon" href="https://www.tiktok.com/@xdxmxbc/video/7689567653672848672" aria-label="Voir la vidéo Quick sur TikTok">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg>
+                </a>
+              </div>
+              <div class="format-copy">
+                <h3>TikTok Quick</h3>
+                <p>Vidéo courte publiée sur mon compte AdamXBC.</p>
+                <dl class="format-metrics">
+                  <div><dt>Vues sur TikTok</dt><dd>32 k+</dd></div>
+                </dl>
+                <a class="landing-link" href="projet.html?id=adamxbc-tiktok-quick&amp;retour=projets.html%3Ftag%3Dsocial%23formats-verticaux">Voir la fiche</a>
+              </div>
+            </article>
+          </div>
+        </section>
+        <div id="catalogue-results" data-projects-page></div>
+      </section>
+    </div>
   </section>
 </main>
 
@@ -59,7 +175,7 @@
         <span>Bruxelles, Belgique</span>
       </div>
       <div class="foot-right">
-        <a class="foot-credit" href="https://nocturnz.xyz/portfolio/">powered by nocturnz.xyz</a>
+        <a class="foot-credit" href="https://nocturnz.xyz/portfolio/">Site par Nocturnz</a>
         <a href="admin.html" class="admin-link" aria-label="Panneau d'édition" title="Panneau d'édition">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7.5" cy="15.5" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M11 12l9-9M15 4l3 3M18 1l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -68,4 +184,4 @@
   </div>
 </footer>
 
-<script src="script.js?v=93"></script>
+<script src="script.js?v=117"></script>
