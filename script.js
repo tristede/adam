@@ -1693,6 +1693,7 @@
   }
 
   var featuredOrder = ['union-oasis-forest-site-web', 'chloe-ly-videos', 'manif-video'];
+  var featuredCarouselOptions = { speed:22, resumeDelay:800, touchResumeDelay:1600 };
 
   function featuredCardsHTML(site, shown, returnTo){
     var cards = [];
@@ -1720,7 +1721,7 @@
     var selection = featuredCardsHTML(site, shown, 'projets.html#catalogue-selection-title');
     grid.innerHTML = selection;
     grid.parentElement.hidden = !selection;
-    if (selection) wireFeaturedCarousel(grid, { speed:22, resumeDelay:800 });
+    if (selection) wireFeaturedCarousel(grid, featuredCarouselOptions);
   }
 
   function renderProjectsPage(site, projects){
@@ -1976,7 +1977,7 @@
     }, { passive:false });
   });
 
-  function wireFeaturedCarousel(grid, { loopWhenCardsFit = false, speed = 40, resumeDelay = 4000 } = {}){
+  function wireFeaturedCarousel(grid, { loopWhenCardsFit = false, speed = 40, resumeDelay = 4000, touchResumeDelay = 0 } = {}){
     if (!grid.id) grid.id = 'featured-carousel';
     if (!grid.hasAttribute('aria-label')) grid.setAttribute('aria-label', 'Projets mis en avant');
     grid.setAttribute('tabindex', '0');
@@ -1997,7 +1998,8 @@
     function cycleWidth(){ return first.offsetLeft - before[0].offsetLeft; }
     var hoverQuery = window.matchMedia('(hover: hover)');
     var startX = 0, startScroll = 0, active = false, moved = false;
-    var autoPos = 0, previous = 0, resumeAfter = 0, touching = false, touchActive = false;
+    var autoPos = 0, previous = 0, resumeAfter = 0, touchResumeAfter = 0;
+    var touches = new Set();
     var autoPaused = false;
     function normalize(){
       if (!cycle) return;
@@ -2025,11 +2027,18 @@
         pauseButton.setAttribute('aria-pressed', String(autoPaused));
       });
     }
-    grid.addEventListener('scroll', normalize, { passive:true });
+    grid.addEventListener('scroll', function(){
+      var now = performance.now();
+      // Laisser le navigateur terminer le geste et son inertie avant tout recalage.
+      if (touchResumeDelay && (touches.size || now < touchResumeAfter)){
+        touchResumeAfter = now + touchResumeDelay;
+        return;
+      }
+      normalize();
+    }, { passive:true });
     grid.addEventListener('pointerdown', function(e){
-      if (!cycle) return;
-      touching = true; if (e.pointerType === 'touch') touchActive = true; suspendAuto();
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (!cycle || e.pointerType !== 'mouse' || e.button !== 0) return;
+      suspendAuto();
       active = true; moved = false; startX = e.clientX; startScroll = grid.scrollLeft;
     });
     grid.addEventListener('pointermove', function(e){
@@ -2040,13 +2049,23 @@
         normalize(); e.preventDefault();
       }
     });
-    window.addEventListener('pointerup', function(){
-      active = false; grid.classList.remove('is-dragging');
-      if (touching){ touching = touchActive; suspendAuto(); }
-    });
-    window.addEventListener('pointercancel', function(){ active = false; touching = touchActive; grid.classList.remove('is-dragging'); suspendAuto(); });
-    grid.addEventListener('touchstart', function(){ touchActive = true; touching = true; suspendAuto(); }, { passive:true });
-    function finishTouch(){ touchActive = false; touching = false; suspendAuto(); }
+    function finishMouse(e){
+      if (e.pointerType !== 'mouse' || !active) return;
+      active = false;
+      grid.classList.remove('is-dragging');
+      suspendAuto();
+    }
+    window.addEventListener('pointerup', finishMouse);
+    window.addEventListener('pointercancel', finishMouse);
+    grid.addEventListener('touchstart', function(e){
+      Array.from(e.changedTouches).forEach(function(touch){ touches.add(touch.identifier); });
+      moved = false;
+    }, { passive:true });
+    function finishTouch(e){
+      Array.from(e.changedTouches).forEach(function(touch){ touches.delete(touch.identifier); });
+      if (touchResumeDelay) touchResumeAfter = performance.now() + touchResumeDelay;
+      else suspendAuto();
+    }
     grid.addEventListener('touchend', finishTouch, { passive:true });
     grid.addEventListener('touchcancel', finishTouch, { passive:true });
     grid.addEventListener('wheel', suspendAuto, { passive:true });
@@ -2063,8 +2082,10 @@
         requestAnimationFrame(animate);
         return;
       }
-      var paused = autoPaused || reduceMotionQuery.matches || document.hidden || touching || active ||
-        (hoverQuery.matches && grid.matches(':hover')) || grid.contains(document.activeElement) || time < resumeAfter ||
+      var hasFocus = touchResumeDelay ? grid.matches(':focus-visible') || !!grid.querySelector(':focus-visible')
+        : grid.contains(document.activeElement);
+      var paused = autoPaused || reduceMotionQuery.matches || document.hidden || touches.size || active ||
+        (hoverQuery.matches && grid.matches(':hover')) || hasFocus || time < Math.max(resumeAfter, touchResumeAfter) ||
         rect.bottom < 0 || rect.top > window.innerHeight;
       if (paused){ autoPos = grid.scrollLeft; }
       else {
@@ -2093,7 +2114,7 @@
         before.concat(after).forEach(function(clone){ clone.remove(); });
         before = []; after = [];
         grid.classList.remove('is-looping', 'is-dragging');
-        active = moved = touching = touchActive = false;
+        active = moved = false;
         grid.scrollLeft = autoPos = 0;
       } else if (cycle){
         var width = cycleWidth();
@@ -2321,7 +2342,7 @@
       var group = grid.dataset.group;
       if (group === 'featured'){
         grid.innerHTML = featuredCardsHTML(site, shown, 'index.html#js-featured-title');
-        wireFeaturedCarousel(grid, { speed:22, resumeDelay:800 });
+        wireFeaturedCarousel(grid, featuredCarouselOptions);
         return;
       }
       var list = shown.filter(function(p){ return p.ctx === group; });

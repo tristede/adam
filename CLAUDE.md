@@ -644,3 +644,7 @@ Ce lot remplace le statut « non publié » des étapes locales ci-dessus.
   et NGC Switch. Trois miniatures encadrées et captures WebP, local.
 - « En développement » sur NGC Soft, NGC Hub et Nocturnz Review dans les outils.
   JS `v=121`.
+- Catalogue Projets en deux colonnes sur mobile, avec cartes et compteurs
+  resserrés. CSS `v=144`.
+- Sur les sélections de projets, l’autodéfilement attend la fin du geste
+  tactile et de son inertie, puis 1,6 s sans mouvement. JS `v=122`.
