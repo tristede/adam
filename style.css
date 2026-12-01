@@ -1197,9 +1197,8 @@ html:not(.edit-mode) .projects-catalogue .card-new-badge + *{ padding-right:0; }
 
 /* ---------- About ---------- */
 .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:stretch; }
-.about-lede{ margin:0; font-family: var(--font-script); font-weight:400; font-size: 22px; color: var(--text); line-height:1.4; }
+.about-lede{ margin:0; font-family:var(--font); font-weight:500; letter-spacing:0.01em; font-size:22px; color:var(--text); line-height:1.4; }
 .about-lede + .about-lede{ margin-top: 14px; color: var(--text-dim); font-size:19px; }
-.about-lede.is-scrambling{ min-height:var(--scramble-height, 0px); }
 #js-skills{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:24px; min-width:0; align-self:center; }
 .skill-block{ display:flex; flex-direction:column; margin-bottom:0; }
 .skill-block h4{ font-family:var(--font-title); font-size:20px; font-weight:400; letter-spacing:0; text-transform:none; line-height:1.6; color: var(--accent-sky); margin: 0 0 12px; }

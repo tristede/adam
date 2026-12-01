@@ -1854,13 +1854,36 @@
         "Web"
       ],
       "desc": "Twitch et TikTok réunis · chat, alertes et overlays OBS",
-      "longDesc": "Un serveur local regroupe les événements de Twitch et TikTok et les transmet aux modules du Hub. Le tableau de bord permet de gérer le chat, les alertes et la lecture des messages via Speaker.bot. Un éditeur à calques compose les overlays, qui s’affichent dans OBS comme sources navigateur.",
+      "longDesc": "Un serveur local regroupe les événements de Twitch et TikTok et les transmet aux modules du Hub. Le tableau de bord permet de gérer le chat, les alertes et la lecture des messages via Speaker.bot. Un éditeur à calques compose les overlays, qui s’affichent dans OBS comme sources navigateur. L’interface regroupe aussi les avatars vocaux, la musique et la régie.",
       "featured": false,
       "hidden": false,
       "link": "",
       "embed": false,
-      "assets": [],
-      "thumb": "",
+      "assets": [
+        {
+          "type": "image",
+          "url": "images/ngc/ngc-hub-accueil.webp",
+          "caption": "Tableau de bord des modules",
+          "size": "lg",
+          "center": true
+        },
+        {
+          "type": "carousel",
+          "urls": [
+            "images/ngc/ngc-hub-bibliotheque-overlays.webp",
+            "images/ngc/ngc-hub-editeur-overlays.webp",
+            "images/ngc/ngc-hub-tts.webp",
+            "images/ngc/ngc-hub-avatars.webp",
+            "images/ngc/ngc-hub-music.webp",
+            "images/ngc/ngc-regie-retour-et-scenes.webp",
+            "images/ngc/ngc-hub-connexions.webp"
+          ],
+          "caption": "Overlays, synthèse vocale, avatars, musique, régie et connexions",
+          "size": "lg",
+          "center": true
+        }
+      ],
+      "thumb": "images/thumbs/ngc-hub-web-frame.webp",
       "subProjects": [],
       "group": "ngc-dev"
     },
@@ -1874,14 +1897,25 @@
       "tags": [
         "Web"
       ],
-      "desc": "Installateur Windows et plugin OBS en préparation",
-      "longDesc": "Le projet vise à installer et configurer un environnement de live sur Windows. L’installateur doit préparer OBS et ses dépendances. Le plugin OBS est prévu pour lancer NGC Hub et appliquer une session avec ses scènes, sources et réglages audio. Le projet en est à l’inventaire et à la définition de l’architecture.",
+      "desc": "Installateur Windows et configuration du setup de live",
+      "longDesc": "Le projet vise à installer et configurer un environnement de live sur Windows. Les captures montrent le catalogue de l’installateur et le récapitulatif des applications sélectionnées. Un plugin OBS est prévu pour lancer NGC Hub et appliquer une session avec ses scènes, ses sources et ses réglages audio.",
       "featured": false,
       "hidden": false,
       "link": "",
       "embed": false,
-      "assets": [],
-      "thumb": "",
+      "assets": [
+        {
+          "type": "carousel",
+          "urls": [
+            "images/ngc/ngc-soft-catalogue.webp",
+            "images/ngc/ngc-soft-recapitulatif.webp"
+          ],
+          "caption": "Catalogue et récapitulatif de l’installation",
+          "size": "lg",
+          "center": true
+        }
+      ],
+      "thumb": "images/thumbs/ngc-soft-web-frame.webp",
       "subProjects": [],
       "group": "ngc-dev"
     },
@@ -1901,8 +1935,21 @@
       "hidden": false,
       "link": "",
       "embed": false,
-      "assets": [],
-      "thumb": "",
+      "assets": [
+        {
+          "type": "image",
+          "url": "images/ngc/ngc-switch-integration-obs.webp",
+          "caption": "NGC Switch intégré aux docks d’OBS",
+          "size": "lg"
+        },
+        {
+          "type": "image",
+          "url": "images/ngc/ngc-switch-dock.webp",
+          "caption": "Commandes de scène et niveaux audio",
+          "size": "sm"
+        }
+      ],
+      "thumb": "images/thumbs/ngc-switch-web-frame.webp",
       "subProjects": [],
       "group": "ngc-dev"
     },

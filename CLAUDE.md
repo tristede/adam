@@ -637,3 +637,10 @@ Ce lot remplace le statut « non publié » des étapes locales ci-dessus.
   revient à 14 px hors animation. CSS `v=142`, JS `v=117`.
 - Repères GitHub du 30 novembre 2026 · `portfolio-2026-11-30-avant` pour
   la version précédente, `portfolio-2026-11-30` pour cette version.
+- À propos affiche ses deux paragraphes en sans-serif, sans animation.
+  L’ancre À propos est recalée après le chargement des projets.
+  CSS `v=143`, JS `v=119`, local.
+- Les captures fournies illustrent NGC Hub (dont le module Régie), NGC Soft
+  et NGC Switch. Trois miniatures encadrées et captures WebP, local.
+- « En dev » sur NGC Soft, NGC Hub et Nocturnz Review dans les outils.
+  JS `v=120`.

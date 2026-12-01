@@ -2259,6 +2259,7 @@
   }
 
   function renderCreatorTools(site, projects){
+    var toolsInDev = ['ngc-soft', 'ngc-hub', 'nocturnz-review'];
     document.querySelectorAll('[data-creator-tools]').forEach(function(grid){
       var groupId = grid.dataset.creatorTools;
       var group = groupsOf(site).find(function(g){ return g.id === groupId; });
@@ -2296,10 +2297,11 @@
         description.className = 'tool-description';
         description.textContent = project.desc || '';
         body.append(title, description);
-        if (project.hidden){
+        var inDev = toolsInDev.includes(project.id);
+        if (project.hidden || inDev){
           var status = document.createElement('span');
           status.className = 'tool-status';
-          status.textContent = 'En développement';
+          status.textContent = inDev ? 'En dev' : 'En développement';
           body.appendChild(status);
         }
         card.append(thumb, body);
@@ -2390,7 +2392,6 @@
     var self = this;
     var promise = new Promise(function(res){ self.resolve = res; });
     this.toReadable = toReadable;
-    this.el.classList.add('is-scrambling');
     this.queue = [];
     // scale the stagger to the text length so the whole wave — regardless
     // of how long the string is — lands at a comfortable middle pace
@@ -2445,7 +2446,6 @@
     this.el.innerHTML = output;
     if (complete === this.queue.length){
       clearInterval(this.timer);
-      this.el.classList.remove('is-scrambling');
       if (this.resolve){ this.resolve(); this.resolve = null; }
       return;
     }
@@ -2681,9 +2681,7 @@
       return probe.getBoundingClientRect().height;
     });
     probe.remove();
-    var height = Math.ceil(Math.max.apply(Math, heights)) + 'px';
-    if (el.classList.contains('about-lede')) el.style.setProperty('--scramble-height', height);
-    else el.style.minHeight = height;
+    el.style.minHeight = Math.ceil(Math.max.apply(Math, heights)) + 'px';
   }
   function initScramble(){
     var scrambleElements = Array.prototype.slice.call(document.querySelectorAll('.scramble'));
@@ -2785,7 +2783,7 @@
       renderGrids(site, projects);
       renderProjectDetail(site, projects);
       initScramble();
-      if (['#tous-les-projets', '#catalogue-selection-title', '#formats-verticaux', '#outils', '#js-favori', '#js-featured-title'].includes(location.hash)){
+      if (['#tous-les-projets', '#catalogue-selection-title', '#formats-verticaux', '#apropos', '#outils', '#js-favori', '#js-featured-title'].includes(location.hash)){
         var target = document.getElementById(location.hash.slice(1));
         if (target) requestAnimationFrame(function(){ target.scrollIntoView({ behavior:'instant' }); });
       }
