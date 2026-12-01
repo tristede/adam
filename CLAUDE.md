@@ -642,5 +642,5 @@ Ce lot remplace le statut « non publié » des étapes locales ci-dessus.
   CSS `v=143`, JS `v=119`, local.
 - Les captures fournies illustrent NGC Hub (dont le module Régie), NGC Soft
   et NGC Switch. Trois miniatures encadrées et captures WebP, local.
-- « En dev » sur NGC Soft, NGC Hub et Nocturnz Review dans les outils.
-  JS `v=120`.
+- « En développement » sur NGC Soft, NGC Hub et Nocturnz Review dans les outils.
+  JS `v=121`.

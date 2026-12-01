@@ -2297,11 +2297,10 @@
         description.className = 'tool-description';
         description.textContent = project.desc || '';
         body.append(title, description);
-        var inDev = toolsInDev.includes(project.id);
-        if (project.hidden || inDev){
+        if (project.hidden || toolsInDev.includes(project.id)){
           var status = document.createElement('span');
           status.className = 'tool-status';
-          status.textContent = inDev ? 'En dev' : 'En développement';
+          status.textContent = 'En développement';
           body.appendChild(status);
         }
         card.append(thumb, body);
