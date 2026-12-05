@@ -648,3 +648,6 @@ Ce lot remplace le statut « non publié » des étapes locales ci-dessus.
   resserrés. CSS `v=144`.
 - Sur les sélections de projets, l’autodéfilement attend la fin du geste
   tactile et de son inertie, puis 1,6 s sans mouvement. JS `v=122`.
+- Tous les carrousels automatiques partagent la pause tactile, y compris les
+  deux rangées d’outils, les formats verticaux et les thématiques. Le recalage
+  attend la fin de l’inertie, puis 650 ms sans mouvement. JS `v=125`.

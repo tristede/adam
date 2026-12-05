@@ -1693,7 +1693,7 @@
   }
 
   var featuredOrder = ['union-oasis-forest-site-web', 'chloe-ly-videos', 'manif-video'];
-  var featuredCarouselOptions = { speed:22, resumeDelay:800, touchResumeDelay:1600 };
+  var featuredCarouselOptions = { speed:22, resumeDelay:800 };
 
   function featuredCardsHTML(site, shown, returnTo){
     var cards = [];
@@ -1977,7 +1977,33 @@
     }, { passive:false });
   });
 
-  function wireFeaturedCarousel(grid, { loopWhenCardsFit = false, speed = 40, resumeDelay = 4000, touchResumeDelay = 0 } = {}){
+  function watchCarouselTouch(track, onStart, onRelease){
+    var touches = new Set(), resumeAfter = 0;
+    var touchResumeDelay = 650;
+    function remaining(){
+      return touches.size ? Infinity : Math.max(0, resumeAfter - performance.now());
+    }
+    track.addEventListener('touchstart', function(e){
+      var firstTouch = touches.size === 0;
+      Array.from(e.changedTouches).forEach(function(touch){ touches.add(touch.identifier); });
+      if (firstTouch && onStart) onStart();
+    }, { passive:true });
+    function finishTouch(e){
+      Array.from(e.changedTouches).forEach(function(touch){ touches.delete(touch.identifier); });
+      if (touches.size) return;
+      resumeAfter = performance.now() + touchResumeDelay;
+      if (onRelease) onRelease();
+    }
+    track.addEventListener('touchend', finishTouch, { passive:true });
+    track.addEventListener('touchcancel', finishTouch, { passive:true });
+    track.addEventListener('scroll', function(){
+      // L'inertie native prolonge la pause jusqu'au dernier mouvement.
+      if (remaining()) resumeAfter = performance.now() + touchResumeDelay;
+    }, { passive:true });
+    return remaining;
+  }
+
+  function wireFeaturedCarousel(grid, { loopWhenCardsFit = false, speed = 40, resumeDelay = 4000 } = {}){
     if (!grid.id) grid.id = 'featured-carousel';
     if (!grid.hasAttribute('aria-label')) grid.setAttribute('aria-label', 'Projets mis en avant');
     grid.setAttribute('tabindex', '0');
@@ -1998,8 +2024,8 @@
     function cycleWidth(){ return first.offsetLeft - before[0].offsetLeft; }
     var hoverQuery = window.matchMedia('(hover: hover)');
     var startX = 0, startScroll = 0, active = false, moved = false;
-    var autoPos = 0, previous = 0, resumeAfter = 0, touchResumeAfter = 0;
-    var touches = new Set();
+    var autoPos = 0, previous = 0, resumeAfter = 0;
+    var touchPauseRemaining = watchCarouselTouch(grid, function(){ moved = false; });
     var autoPaused = false;
     function normalize(){
       if (!cycle) return;
@@ -2028,13 +2054,7 @@
       });
     }
     grid.addEventListener('scroll', function(){
-      var now = performance.now();
-      // Laisser le navigateur terminer le geste et son inertie avant tout recalage.
-      if (touchResumeDelay && (touches.size || now < touchResumeAfter)){
-        touchResumeAfter = now + touchResumeDelay;
-        return;
-      }
-      normalize();
+      if (!touchPauseRemaining()) normalize();
     }, { passive:true });
     grid.addEventListener('pointerdown', function(e){
       if (!cycle || e.pointerType !== 'mouse' || e.button !== 0) return;
@@ -2057,17 +2077,6 @@
     }
     window.addEventListener('pointerup', finishMouse);
     window.addEventListener('pointercancel', finishMouse);
-    grid.addEventListener('touchstart', function(e){
-      Array.from(e.changedTouches).forEach(function(touch){ touches.add(touch.identifier); });
-      moved = false;
-    }, { passive:true });
-    function finishTouch(e){
-      Array.from(e.changedTouches).forEach(function(touch){ touches.delete(touch.identifier); });
-      if (touchResumeDelay) touchResumeAfter = performance.now() + touchResumeDelay;
-      else suspendAuto();
-    }
-    grid.addEventListener('touchend', finishTouch, { passive:true });
-    grid.addEventListener('touchcancel', finishTouch, { passive:true });
     grid.addEventListener('wheel', suspendAuto, { passive:true });
     grid.addEventListener('keydown', suspendAuto);
     grid.addEventListener('dragstart', function(e){ e.preventDefault(); });
@@ -2082,10 +2091,9 @@
         requestAnimationFrame(animate);
         return;
       }
-      var hasFocus = touchResumeDelay ? grid.matches(':focus-visible') || !!grid.querySelector(':focus-visible')
-        : grid.contains(document.activeElement);
-      var paused = autoPaused || reduceMotionQuery.matches || document.hidden || touches.size || active ||
-        (hoverQuery.matches && grid.matches(':hover')) || hasFocus || time < Math.max(resumeAfter, touchResumeAfter) ||
+      var hasFocus = grid.matches(':focus-visible') || !!grid.querySelector(':focus-visible');
+      var paused = autoPaused || reduceMotionQuery.matches || document.hidden || active || touchPauseRemaining() ||
+        (hoverQuery.matches && grid.matches(':hover')) || hasFocus || time < resumeAfter ||
         rect.bottom < 0 || rect.top > window.innerHeight;
       if (paused){ autoPos = grid.scrollLeft; }
       else {
@@ -2151,12 +2159,29 @@
     var cards = Array.from(track.children);
     var current = copies, resetTimer;
     var pointer = null, startX = 0, startLeft = 0, dragging = false, suppressClick = false;
-    var carousel = track.parentElement, autoplayTimer, touchActive = false;
+    var carousel = track.parentElement, autoplayTimer, smoothTarget = null;
+    var touchPauseRemaining = watchCarouselTouch(track, function(){
+      clearTimeout(resetTimer);
+      var left = track.scrollLeft;
+      if (smoothTarget !== null && Math.abs(left - smoothTarget) > 1){
+        // Suspendre le snap pour arrêter la transition en cours sans viser une carte.
+        track.style.scrollSnapType = 'none';
+        track.scrollTo({ left:left, behavior:'instant' });
+      }
+      smoothTarget = null;
+      queueAutoplay();
+    }, function(){
+      scheduleThemeCenter();
+      queueAutoplay();
+    });
     function offset(card){
       return card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
     }
     function moveTo(index, smooth){
-      track.scrollTo({ left:offset(cards[index]), behavior:smooth && !reduceMotionQuery.matches ? 'smooth' : 'auto' });
+      var left = offset(cards[index]);
+      var animated = smooth && !reduceMotionQuery.matches;
+      smoothTarget = animated ? left : null;
+      track.scrollTo({ left:left, behavior:animated ? 'smooth' : 'instant' });
     }
     function pageOf(index){
       return (index + slides.length - copies) % slides.length;
@@ -2178,17 +2203,13 @@
         var first = slides[0], last = slides[slides.length - 1];
         var overflowing = last.offsetLeft - first.offsetLeft + last.offsetWidth > track.clientWidth + 1;
         if (overflowing && rect.height && rect.top < window.innerHeight && rect.bottom > 0 &&
-            !document.hidden && !reduceMotionQuery.matches && !touchActive && pointer === null &&
-            !(hoverCapable && carousel.matches(':hover')) && !carousel.contains(document.activeElement)){
+            !document.hidden && !reduceMotionQuery.matches && !touchPauseRemaining() && pointer === null &&
+            !(hoverCapable && carousel.matches(':hover')) && !carousel.querySelector(':focus-visible')){
           stepBy(1);
         }
         queueAutoplay();
       }, 4200);
     }
-    track.addEventListener('touchstart', function(){ touchActive = true; queueAutoplay(); }, { passive:true });
-    function finishTouch(e){ touchActive = e.touches.length > 0; queueAutoplay(); }
-    track.addEventListener('touchend', finishTouch, { passive:true });
-    track.addEventListener('touchcancel', finishTouch, { passive:true });
     buttons.forEach(function(button){
       button.addEventListener('click', function(){ stepBy(Number(button.dataset.slideStep)); });
     });
@@ -2197,10 +2218,16 @@
         return Math.abs(left - offset(card)) < Math.abs(left - offset(cards[best])) ? index : best;
       }, current);
     }
-    function resetAtEdge(){
+    function scheduleThemeCenter(){
       clearTimeout(resetTimer);
-      if (!dragging && (current < copies || current >= copies + slides.length)){
-        resetTimer = setTimeout(function(){ moveTo(pageOf(current) + copies, false); }, 110);
+      var touchDelay = touchPauseRemaining();
+      var snapSuspended = track.style.scrollSnapType === 'none';
+      var onClone = current < copies || current >= copies + slides.length;
+      if (!dragging && Number.isFinite(touchDelay) && (snapSuspended || onClone)){
+        resetTimer = setTimeout(function(){
+          if (snapSuspended) track.style.removeProperty('scroll-snap-type');
+          moveTo(pageOf(current) + copies, snapSuspended && !onClone);
+        }, Math.max(110, Math.ceil(touchDelay)));
       }
     }
     track.addEventListener('scroll', function(){
@@ -2210,7 +2237,7 @@
         current = nearest;
         cards[current].classList.add('is-current');
       }
-      resetAtEdge();
+      scheduleThemeCenter();
       queueAutoplay();
     }, { passive:true });
     track.addEventListener('pointerdown', function(e){
@@ -2241,7 +2268,7 @@
       dragging = false;
       track.classList.remove('is-dragging');
       moveTo(nearest, true);
-      resetAtEdge();
+      scheduleThemeCenter();
     }
     track.addEventListener('pointerup', finishDrag);
     track.addEventListener('pointercancel', finishDrag);
@@ -2275,7 +2302,10 @@
     });
     moveTo(current, false);
     pages.hidden = false;
-    new ResizeObserver(function(){ moveTo(current, false); queueAutoplay(); }).observe(track);
+    new ResizeObserver(function(){
+      if (!touchPauseRemaining()) moveTo(current, false);
+      queueAutoplay();
+    }).observe(track);
     queueAutoplay();
   }
 
