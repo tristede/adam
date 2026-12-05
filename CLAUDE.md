@@ -651,3 +651,5 @@ Ce lot remplace le statut « non publié » des étapes locales ci-dessus.
 - Tous les carrousels automatiques partagent la pause tactile, y compris les
   deux rangées d’outils, les formats verticaux et les thématiques. Le recalage
   attend la fin de l’inertie, puis 650 ms sans mouvement. JS `v=125`.
+
+- 5 décembre 2026 — Miniatures Nocturnz remplacées par les captures des landing pages : accueil de la suite, Portfolio, Review, Todo et Edit. Fichiers WebP de 1200 px, liens de miniatures seuls modifiés dans les données.
