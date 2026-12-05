@@ -653,3 +653,5 @@ Ce lot remplace le statut « non publié » des étapes locales ci-dessus.
   attend la fin de l’inertie, puis 650 ms sans mouvement. JS `v=125`.
 
 - 5 décembre 2026 — Miniatures Nocturnz remplacées par les captures des landing pages : accueil de la suite, Portfolio, Review, Todo et Edit. Fichiers WebP de 1200 px, liens de miniatures seuls modifiés dans les données.
+
+- Correction des miniatures Nocturnz : gabarit original 1200 × 675, fond noir, cadre gris arrondi de 5 px et marges conservées. `tools/frame_web_thumbnail.py` produit ce cadre à partir des captures des landing pages.

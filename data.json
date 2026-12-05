@@ -116,7 +116,7 @@
         "kicker": "Produit",
         "title": "Nocturnz",
         "desc": "Outils pour présenter, organiser et partager ses projets",
-        "thumb": "images/thumbs/nocturnz-suite-landing-web-frame-20261205.webp",
+        "thumb": "images/thumbs/nocturnz-suite-landing-web-frame-20261205-v2.webp",
         "featured": false,
         "pageDesc": "Nocturnz est une suite d’outils que je développe pour créer, organiser et partager. Elle comprend un moteur de portfolio, un outil de retours vidéo et une application de listes."
       },
@@ -496,7 +496,7 @@
       "embed": true,
       "assets": [],
       "subProjects": [],
-      "thumb": "images/thumbs/nocturnz-portfolio-landing-web-frame-20261205.webp",
+      "thumb": "images/thumbs/nocturnz-portfolio-landing-web-frame-20261205-v2.webp",
       "group": "nocturnz"
     },
     {
@@ -1797,7 +1797,7 @@
       "link": "https://nocturnz.xyz/review/",
       "embed": true,
       "assets": [],
-      "thumb": "images/thumbs/nocturnz-review-landing-web-frame-20261205.webp",
+      "thumb": "images/thumbs/nocturnz-review-landing-web-frame-20261205-v2.webp",
       "subProjects": [],
       "group": "nocturnz"
     },
@@ -1818,7 +1818,7 @@
       "link": "https://nocturnz.xyz/todo/",
       "embed": true,
       "assets": [],
-      "thumb": "images/thumbs/nocturnz-todo-landing-web-frame-20261205.webp",
+      "thumb": "images/thumbs/nocturnz-todo-landing-web-frame-20261205-v2.webp",
       "subProjects": [],
       "group": "nocturnz"
     },
@@ -1839,7 +1839,7 @@
       "link": "https://nocturnz.xyz/edit/",
       "embed": false,
       "assets": [],
-      "thumb": "images/thumbs/nocturnz-edit-landing-web-frame-20261205.webp",
+      "thumb": "images/thumbs/nocturnz-edit-landing-web-frame-20261205-v2.webp",
       "subProjects": [],
       "group": "nocturnz"
     },
