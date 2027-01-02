@@ -200,7 +200,7 @@
     "parcoursTitle": "Un chemin pas si linéaire",
     "parcoursSub": "De l'informatique à la communication, jusqu'au terrain.",
     "stageCta": {
-      "enabled": true,
+      "enabled": false,
       "kicker": "Disponible dès janvier 2027",
       "title": "Recherche de stage BAC 3",
       "text": "Janvier – avril 2027"
